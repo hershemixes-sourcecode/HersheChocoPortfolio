@@ -10,6 +10,7 @@ import {
   type WorkItem,
 } from '../data/siteMedia';
 import { useSiteMedia } from '../context/useSiteMedia';
+import { StudioSelect } from '../components/StudioSelect';
 import './AdminPortalPage.css';
 
 type AdminTab = 'gallery' | 'sets' | 'portraits' | 'work' | 'video';
@@ -20,6 +21,11 @@ const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   'CORPORATE EVENTS',
   'SEASONAL EVENTS',
 ];
+
+const GALLERY_CATEGORY_OPTIONS = GALLERY_CATEGORIES.map((category) => ({
+  value: category,
+  label: category,
+}));
 
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -119,9 +125,13 @@ export default function AdminPortalPage() {
     text: string;
   } | null>(null);
 
-  // Gallery filter + New Photo form state
+  // Gallery filter + search + New Photo form state
   const [galleryFilter, setGalleryFilter] = useState<'ALL' | GalleryCategory>(
     'ALL',
+  );
+  const [gallerySearch, setGallerySearch] = useState('');
+  const [previewVideos, setPreviewVideos] = useState<Record<string, boolean>>(
+    {},
   );
   const [newPhotoCategory, setNewPhotoCategory] =
     useState<GalleryCategory>('BAR & CLUB SCENE');
@@ -330,13 +340,23 @@ export default function AdminPortalPage() {
     }
   };
 
-  const filteredGallery = useMemo(
-    () =>
-      galleryFilter === 'ALL'
-        ? draft.galleryItems
-        : draft.galleryItems.filter((item) => item.category === galleryFilter),
-    [draft.galleryItems, galleryFilter],
-  );
+  const togglePreview = (id: string) => {
+    setPreviewVideos((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const filteredGallery = useMemo(() => {
+    const query = gallerySearch.trim().toLowerCase();
+    return draft.galleryItems.filter((item) => {
+      if (galleryFilter !== 'ALL' && item.category !== galleryFilter) {
+        return false;
+      }
+      if (!query) return true;
+      return (
+        item.label.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query)
+      );
+    });
+  }, [draft.galleryItems, galleryFilter, gallerySearch]);
 
   const handleAddGalleryPhoto = (e: React.FormEvent) => {
     e.preventDefault();
@@ -513,11 +533,17 @@ export default function AdminPortalPage() {
             width={36}
             height={36}
           />
-          <div>
+          <div className="adm-topbar-copy">
             <h1 className="adm-topbar-title">HERSHE MEDIA STUDIO</h1>
             <p className="adm-topbar-meta">
-              Signed in as {adminUser || 'hershe'} ·{' '}
-              {isDirty ? 'Unsaved changes' : 'All changes synced'}
+              <span
+                className={`adm-status-dot ${isDirty ? 'is-dirty' : ''}`}
+                aria-hidden="true"
+              />
+              <span>
+                Signed in as {adminUser || 'hershe'} ·{' '}
+                {isDirty ? 'Unsaved changes' : 'All changes synced'}
+              </span>
             </p>
           </div>
         </div>
@@ -574,7 +600,7 @@ export default function AdminPortalPage() {
           </div>
         )}
 
-        <nav className="adm-tabs" aria-label="Media sections">
+        <nav className="adm-tabs" role="tablist" aria-label="Media sections">
           {(
             [
               ['gallery', `Gallery (${draft.galleryItems.length})`],
@@ -587,6 +613,8 @@ export default function AdminPortalPage() {
             <button
               key={id}
               type="button"
+              role="tab"
+              aria-selected={activeTab === id}
               className={`adm-tab ${activeTab === id ? 'is-active' : ''}`}
               onClick={() => setActiveTab(id)}
             >
@@ -599,23 +627,19 @@ export default function AdminPortalPage() {
         {activeTab === 'gallery' && (
           <section className="adm-section" aria-label="Manage Gallery Photos">
             <form className="adm-panel" onSubmit={handleAddGalleryPhoto}>
-              <h2 className="adm-panel-title">Add New Gallery Photo</h2>
+              <div className="adm-panel-head">
+                <h2 className="adm-panel-title">Add New Gallery Photo</h2>
+                <p className="adm-panel-hint">
+                  Paste an image URL or upload directly from your device.
+                </p>
+              </div>
               <div className="adm-form-grid">
-                <label className="adm-field">
-                  <span>Category</span>
-                  <select
-                    value={newPhotoCategory}
-                    onChange={(e) =>
-                      setNewPhotoCategory(e.target.value as GalleryCategory)
-                    }
-                  >
-                    {GALLERY_CATEGORIES.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <StudioSelect
+                  label="Category"
+                  value={newPhotoCategory}
+                  options={GALLERY_CATEGORY_OPTIONS}
+                  onChange={setNewPhotoCategory}
+                />
 
                 <label className="adm-field">
                   <span>Caption / Label</span>
@@ -627,31 +651,40 @@ export default function AdminPortalPage() {
                   />
                 </label>
 
-                <label className="adm-field adm-field--wide">
-                  <span>Image URL (or upload file below)</span>
-                  <input
-                    type="text"
-                    value={newPhotoUrl}
-                    onChange={(e) => setNewPhotoUrl(e.target.value)}
-                    placeholder="https://... or upload image file"
-                  />
-                </label>
+                <div className="adm-field adm-field--full">
+                  <span className="adm-field-label">Image URL or Upload</span>
+                  <div className="adm-url-upload-row">
+                    <input
+                      type="text"
+                      aria-label="Image URL"
+                      value={newPhotoUrl}
+                      onChange={(e) => setNewPhotoUrl(e.target.value)}
+                      placeholder="https://... or upload an image file"
+                    />
+                    <label className="adm-upload-btn">
+                      <span>Upload Photo</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void runUpload(
+                              file,
+                              'image',
+                              'gallery',
+                              setNewPhotoUrl,
+                            );
+                          }
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
 
-                <label className="adm-upload-btn">
-                  <span>Upload Photo File</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        void runUpload(file, 'image', 'gallery', setNewPhotoUrl);
-                      }
-                      e.currentTarget.value = '';
-                    }}
-                  />
-                </label>
-
+              <div className="adm-form-footer">
                 <div className="adm-checks">
                   <label className="adm-check">
                     <input
@@ -670,54 +703,70 @@ export default function AdminPortalPage() {
                     <span>Wide 2-col frame</span>
                   </label>
                 </div>
+
+                <button type="submit" className="adm-btn adm-btn--primary">
+                  + Add Photo to Gallery
+                </button>
               </div>
-              <button type="submit" className="adm-btn adm-btn--primary">
-                + Add Photo to Gallery
-              </button>
             </form>
 
-            <div className="adm-filter-bar">
-              {(['ALL', ...GALLERY_CATEGORIES] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`adm-pill ${galleryFilter === cat ? 'is-active' : ''}`}
-                  onClick={() => setGalleryFilter(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="adm-toolbar">
+              <div className="adm-filter-bar" role="group" aria-label="Filter gallery by category">
+                {(['ALL', ...GALLERY_CATEGORIES] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={galleryFilter === cat}
+                    className={`adm-pill ${galleryFilter === cat ? 'is-active' : ''}`}
+                    onClick={() => setGalleryFilter(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="search"
+                className="adm-search"
+                aria-label="Search gallery photos"
+                placeholder="Search caption or category..."
+                value={gallerySearch}
+                onChange={(e) => setGallerySearch(e.target.value)}
+              />
             </div>
 
-            <div className="adm-cards-grid">
-              {filteredGallery.map((item) => (
-                <article key={item.id} className="adm-card">
-                  <div className="adm-thumb-wrap">
-                    <img src={item.imageSrc} alt={item.label} loading="lazy" />
-                  </div>
-                  <div className="adm-card-fields">
-                    <label className="adm-field">
-                      <span>Label</span>
-                      <input
-                        type="text"
-                        value={item.label}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          updateDraft((prev) => ({
-                            ...prev,
-                            galleryItems: prev.galleryItems.map((it) =>
-                              it.id === item.id ? { ...it, label: val } : it,
-                            ),
-                          }));
-                        }}
-                      />
-                    </label>
-                    <label className="adm-field">
-                      <span>Category</span>
-                      <select
+            {filteredGallery.length === 0 ? (
+              <p className="adm-empty">
+                No gallery photos match your current filter or search.
+              </p>
+            ) : (
+              <div className="adm-cards-grid">
+                {filteredGallery.map((item) => (
+                  <article key={item.id} className="adm-card">
+                    <div className="adm-thumb-wrap">
+                      <img src={item.imageSrc} alt={item.label} loading="lazy" />
+                    </div>
+                    <div className="adm-card-fields">
+                      <label className="adm-field">
+                        <span>Label</span>
+                        <input
+                          type="text"
+                          value={item.label}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            updateDraft((prev) => ({
+                              ...prev,
+                              galleryItems: prev.galleryItems.map((it) =>
+                                it.id === item.id ? { ...it, label: val } : it,
+                              ),
+                            }));
+                          }}
+                        />
+                      </label>
+                      <StudioSelect
+                        label="Category"
                         value={item.category}
-                        onChange={(e) => {
-                          const val = e.target.value as GalleryCategory;
+                        options={GALLERY_CATEGORY_OPTIONS}
+                        onChange={(val) => {
                           updateDraft((prev) => ({
                             ...prev,
                             galleryItems: prev.galleryItems.map((it) =>
@@ -725,111 +774,115 @@ export default function AdminPortalPage() {
                             ),
                           }));
                         }}
-                      >
-                        {GALLERY_CATEGORIES.map((c) => (
-                          <option key={c} value={c}>
-                            {c}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="adm-field">
-                      <span>Photo URL</span>
-                      <input
-                        type="text"
-                        value={item.imageSrc}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          updateDraft((prev) => ({
-                            ...prev,
-                            galleryItems: prev.galleryItems.map((it) =>
-                              it.id === item.id ? { ...it, imageSrc: val } : it,
-                            ),
-                          }));
-                        }}
                       />
-                    </label>
-                    <div className="adm-checks">
-                      <label className="adm-check">
+                      <label className="adm-field">
+                        <span>Photo URL</span>
                         <input
-                          type="checkbox"
-                          checked={Boolean(item.featuredInAll)}
+                          type="text"
+                          value={item.imageSrc}
                           onChange={(e) => {
-                            const checked = e.target.checked;
+                            const val = e.target.value;
                             updateDraft((prev) => ({
                               ...prev,
                               galleryItems: prev.galleryItems.map((it) =>
                                 it.id === item.id
-                                  ? { ...it, featuredInAll: checked }
+                                  ? { ...it, imageSrc: val }
                                   : it,
                               ),
                             }));
                           }}
                         />
-                        <span>Featured</span>
                       </label>
-                      <label className="adm-check">
-                        <input
-                          type="checkbox"
-                          checked={Boolean(item.wide)}
-                          onChange={(e) => {
-                            const checked = e.target.checked;
-                            updateDraft((prev) => ({
-                              ...prev,
-                              galleryItems: prev.galleryItems.map((it) =>
-                                it.id === item.id
-                                  ? { ...it, wide: checked }
-                                  : it,
-                              ),
-                            }));
-                          }}
-                        />
-                        <span>Wide</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="adm-card-actions">
-                    <label className="adm-upload-btn adm-upload-btn--sm">
-                      <span>Replace Photo</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            void runUpload(file, 'image', 'gallery', (url) => {
+                      <div className="adm-checks">
+                        <label className="adm-check">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(item.featuredInAll)}
+                            onChange={(e) => {
+                              const checked = e.target.checked;
                               updateDraft((prev) => ({
                                 ...prev,
                                 galleryItems: prev.galleryItems.map((it) =>
                                   it.id === item.id
-                                    ? { ...it, imageSrc: url }
+                                    ? { ...it, featuredInAll: checked }
                                     : it,
                                 ),
                               }));
-                            });
-                          }
-                          e.currentTarget.value = '';
-                        }}
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      className="adm-btn adm-btn--danger adm-btn--sm"
-                      onClick={() =>
-                        updateDraft((prev) => ({
-                          ...prev,
-                          galleryItems: prev.galleryItems.filter(
-                            (it) => it.id !== item.id,
-                          ),
-                        }))
-                      }
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
+                            }}
+                          />
+                          <span>Featured</span>
+                        </label>
+                        <label className="adm-check">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(item.wide)}
+                            onChange={(e) => {
+                              const checked = e.target.checked;
+                              updateDraft((prev) => ({
+                                ...prev,
+                                galleryItems: prev.galleryItems.map((it) =>
+                                  it.id === item.id
+                                    ? { ...it, wide: checked }
+                                    : it,
+                                ),
+                              }));
+                            }}
+                          />
+                          <span>Wide</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="adm-card-actions">
+                      <div className="adm-card-actions-group">
+                        <label className="adm-upload-btn adm-upload-btn--sm">
+                          <span>Replace Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                void runUpload(
+                                  file,
+                                  'image',
+                                  'gallery',
+                                  (url) => {
+                                    updateDraft((prev) => ({
+                                      ...prev,
+                                      galleryItems: prev.galleryItems.map(
+                                        (it) =>
+                                          it.id === item.id
+                                            ? { ...it, imageSrc: url }
+                                            : it,
+                                      ),
+                                    }));
+                                  },
+                                );
+                              }
+                              e.currentTarget.value = '';
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <button
+                        type="button"
+                        className="adm-btn adm-btn--danger adm-btn--sm"
+                        onClick={() =>
+                          updateDraft((prev) => ({
+                            ...prev,
+                            galleryItems: prev.galleryItems.filter(
+                              (it) => it.id !== item.id,
+                            ),
+                          }))
+                        }
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </section>
         )}
 
@@ -837,8 +890,13 @@ export default function AdminPortalPage() {
         {activeTab === 'sets' && (
           <section className="adm-section" aria-label="Manage Live Sets Videos">
             <form className="adm-panel" onSubmit={handleAddLiveSet}>
-              <h2 className="adm-panel-title">Add New Live Set Reel</h2>
-              <div className="adm-form-grid">
+              <div className="adm-panel-head">
+                <h2 className="adm-panel-title">Add New Live Set Reel</h2>
+                <p className="adm-panel-hint">
+                  Upload MP4/WebM reels with a crisp cover poster image.
+                </p>
+              </div>
+              <div className="adm-form-grid adm-form-grid--asymmetric">
                 <label className="adm-field">
                   <span>Venue / Event Name</span>
                   <input
@@ -849,7 +907,7 @@ export default function AdminPortalPage() {
                   />
                 </label>
 
-                <label className="adm-field adm-field--wide">
+                <label className="adm-field">
                   <span>Description</span>
                   <input
                     type="text"
@@ -859,170 +917,50 @@ export default function AdminPortalPage() {
                   />
                 </label>
 
-                <label className="adm-field">
-                  <span>Video URL (MP4 / WebM)</span>
-                  <input
-                    type="text"
-                    value={newSetVideoUrl}
-                    onChange={(e) => setNewSetVideoUrl(e.target.value)}
-                    placeholder="https://... or upload video"
-                  />
-                </label>
-
-                <label className="adm-upload-btn">
-                  <span>Upload Video File</span>
-                  <input
-                    type="file"
-                    accept="video/mp4,video/webm,video/quicktime"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        void runUpload(file, 'video', 'reels', setNewSetVideoUrl);
-                      }
-                      e.currentTarget.value = '';
-                    }}
-                  />
-                </label>
-
-                <label className="adm-field">
-                  <span>Cover Image URL</span>
-                  <input
-                    type="text"
-                    value={newSetPosterUrl}
-                    onChange={(e) => setNewSetPosterUrl(e.target.value)}
-                    placeholder="https://... or upload cover photo"
-                  />
-                </label>
-
-                <label className="adm-upload-btn">
-                  <span>Upload Cover Photo</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        void runUpload(
-                          file,
-                          'image',
-                          'reels-posters',
-                          setNewSetPosterUrl,
-                        );
-                      }
-                      e.currentTarget.value = '';
-                    }}
-                  />
-                </label>
-              </div>
-              <button type="submit" className="adm-btn adm-btn--primary">
-                + Add Live Set Reel
-              </button>
-            </form>
-
-            <div className="adm-cards-grid">
-              {draft.liveSets.map((reel) => (
-                <article key={reel.id} className="adm-card">
-                  <div className="adm-thumb-wrap adm-thumb-wrap--video">
-                    <video
-                      src={reel.videoSrc}
-                      poster={reel.posterSrc}
-                      controls
-                      preload="metadata"
-                      playsInline
+                <div className="adm-field adm-field--full">
+                  <span className="adm-field-label">Video URL (MP4 / WebM)</span>
+                  <div className="adm-url-upload-row">
+                    <input
+                      type="text"
+                      aria-label="Video URL"
+                      value={newSetVideoUrl}
+                      onChange={(e) => setNewSetVideoUrl(e.target.value)}
+                      placeholder="https://... or upload video file"
                     />
-                  </div>
-                  <div className="adm-card-fields">
-                    <label className="adm-field">
-                      <span>Venue / Client Name</span>
-                      <input
-                        type="text"
-                        value={reel.clientName}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          updateDraft((prev) => ({
-                            ...prev,
-                            liveSets: prev.liveSets.map((r) =>
-                              r.id === reel.id ? { ...r, clientName: val } : r,
-                            ),
-                          }));
-                        }}
-                      />
-                    </label>
-                    <label className="adm-field">
-                      <span>Details</span>
-                      <textarea
-                        rows={2}
-                        value={reel.details}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          updateDraft((prev) => ({
-                            ...prev,
-                            liveSets: prev.liveSets.map((r) =>
-                              r.id === reel.id ? { ...r, details: val } : r,
-                            ),
-                          }));
-                        }}
-                      />
-                    </label>
-                    <label className="adm-field">
-                      <span>Video URL</span>
-                      <input
-                        type="text"
-                        value={reel.videoSrc}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          updateDraft((prev) => ({
-                            ...prev,
-                            liveSets: prev.liveSets.map((r) =>
-                              r.id === reel.id ? { ...r, videoSrc: val } : r,
-                            ),
-                          }));
-                        }}
-                      />
-                    </label>
-                    <label className="adm-field">
-                      <span>Cover Poster URL</span>
-                      <input
-                        type="text"
-                        value={reel.posterSrc}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          updateDraft((prev) => ({
-                            ...prev,
-                            liveSets: prev.liveSets.map((r) =>
-                              r.id === reel.id ? { ...r, posterSrc: val } : r,
-                            ),
-                          }));
-                        }}
-                      />
-                    </label>
-                  </div>
-                  <div className="adm-card-actions">
-                    <label className="adm-upload-btn adm-upload-btn--sm">
-                      <span>New Video</span>
+                    <label className="adm-upload-btn">
+                      <span>Upload Video</span>
                       <input
                         type="file"
                         accept="video/mp4,video/webm,video/quicktime"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
                           if (file) {
-                            void runUpload(file, 'video', 'reels', (url) => {
-                              updateDraft((prev) => ({
-                                ...prev,
-                                liveSets: prev.liveSets.map((r) =>
-                                  r.id === reel.id
-                                    ? { ...r, videoSrc: url }
-                                    : r,
-                                ),
-                              }));
-                            });
+                            void runUpload(
+                              file,
+                              'video',
+                              'reels',
+                              setNewSetVideoUrl,
+                            );
                           }
                           e.currentTarget.value = '';
                         }}
                       />
                     </label>
-                    <label className="adm-upload-btn adm-upload-btn--sm">
-                      <span>New Poster</span>
+                  </div>
+                </div>
+
+                <div className="adm-field adm-field--full">
+                  <span className="adm-field-label">Cover Poster Image URL</span>
+                  <div className="adm-url-upload-row">
+                    <input
+                      type="text"
+                      aria-label="Cover Poster Image URL"
+                      value={newSetPosterUrl}
+                      onChange={(e) => setNewSetPosterUrl(e.target.value)}
+                      placeholder="https://... or upload cover photo"
+                    />
+                    <label className="adm-upload-btn">
+                      <span>Upload Cover</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -1033,39 +971,213 @@ export default function AdminPortalPage() {
                               file,
                               'image',
                               'reels-posters',
-                              (url) => {
-                                updateDraft((prev) => ({
-                                  ...prev,
-                                  liveSets: prev.liveSets.map((r) =>
-                                    r.id === reel.id
-                                      ? { ...r, posterSrc: url }
-                                      : r,
-                                  ),
-                                }));
-                              },
+                              setNewSetPosterUrl,
                             );
                           }
                           e.currentTarget.value = '';
                         }}
                       />
                     </label>
-                    <button
-                      type="button"
-                      className="adm-btn adm-btn--danger adm-btn--sm"
-                      onClick={() =>
-                        updateDraft((prev) => ({
-                          ...prev,
-                          liveSets: prev.liveSets.filter(
-                            (r) => r.id !== reel.id,
-                          ),
-                        }))
-                      }
-                    >
-                      Delete
-                    </button>
                   </div>
-                </article>
-              ))}
+                </div>
+              </div>
+              <div className="adm-form-footer">
+                <span className="adm-panel-hint">
+                  Tip: Vertical 9:16 clips look best in the mobile Live Sets grid.
+                </span>
+                <button type="submit" className="adm-btn adm-btn--primary">
+                  + Add Live Set Reel
+                </button>
+              </div>
+            </form>
+
+            <div className="adm-cards-grid">
+              {draft.liveSets.map((reel) => {
+                const isPreviewing = Boolean(previewVideos[reel.id]);
+                return (
+                  <article key={reel.id} className="adm-card">
+                    <div className="adm-thumb-wrap adm-thumb-wrap--video">
+                      {isPreviewing ? (
+                        <>
+                          <video
+                            src={reel.videoSrc}
+                            poster={reel.posterSrc}
+                            controls
+                            autoPlay
+                            playsInline
+                          />
+                          <button
+                            type="button"
+                            className="adm-preview-btn adm-preview-btn--top"
+                            aria-label={`Close preview for ${reel.clientName}`}
+                            onClick={() => togglePreview(reel.id)}
+                          >
+                            Close
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <img
+                            src={reel.posterSrc}
+                            alt={`${reel.clientName} poster`}
+                            loading="lazy"
+                          />
+                          <button
+                            type="button"
+                            className="adm-preview-btn"
+                            aria-label={`Play preview for ${reel.clientName}`}
+                            onClick={() => togglePreview(reel.id)}
+                          >
+                            Play Preview
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    <div className="adm-card-fields">
+                      <label className="adm-field">
+                        <span>Venue / Client Name</span>
+                        <input
+                          type="text"
+                          value={reel.clientName}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            updateDraft((prev) => ({
+                              ...prev,
+                              liveSets: prev.liveSets.map((r) =>
+                                r.id === reel.id
+                                  ? { ...r, clientName: val }
+                                  : r,
+                              ),
+                            }));
+                          }}
+                        />
+                      </label>
+                      <label className="adm-field">
+                        <span>Details</span>
+                        <textarea
+                          rows={2}
+                          value={reel.details}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            updateDraft((prev) => ({
+                              ...prev,
+                              liveSets: prev.liveSets.map((r) =>
+                                r.id === reel.id ? { ...r, details: val } : r,
+                              ),
+                            }));
+                          }}
+                        />
+                      </label>
+                      <label className="adm-field">
+                        <span>Video URL</span>
+                        <input
+                          type="text"
+                          value={reel.videoSrc}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            updateDraft((prev) => ({
+                              ...prev,
+                              liveSets: prev.liveSets.map((r) =>
+                                r.id === reel.id ? { ...r, videoSrc: val } : r,
+                              ),
+                            }));
+                          }}
+                        />
+                      </label>
+                      <label className="adm-field">
+                        <span>Cover Poster URL</span>
+                        <input
+                          type="text"
+                          value={reel.posterSrc}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            updateDraft((prev) => ({
+                              ...prev,
+                              liveSets: prev.liveSets.map((r) =>
+                                r.id === reel.id ? { ...r, posterSrc: val } : r,
+                              ),
+                            }));
+                          }}
+                        />
+                      </label>
+                    </div>
+                    <div className="adm-card-actions">
+                      <div className="adm-card-actions-group">
+                        <label className="adm-upload-btn adm-upload-btn--sm">
+                          <span>New Video</span>
+                          <input
+                            type="file"
+                            accept="video/mp4,video/webm,video/quicktime"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                void runUpload(
+                                  file,
+                                  'video',
+                                  'reels',
+                                  (url) => {
+                                    updateDraft((prev) => ({
+                                      ...prev,
+                                      liveSets: prev.liveSets.map((r) =>
+                                        r.id === reel.id
+                                          ? { ...r, videoSrc: url }
+                                          : r,
+                                      ),
+                                    }));
+                                  },
+                                );
+                              }
+                              e.currentTarget.value = '';
+                            }}
+                          />
+                        </label>
+                        <label className="adm-upload-btn adm-upload-btn--sm">
+                          <span>New Poster</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                void runUpload(
+                                  file,
+                                  'image',
+                                  'reels-posters',
+                                  (url) => {
+                                    updateDraft((prev) => ({
+                                      ...prev,
+                                      liveSets: prev.liveSets.map((r) =>
+                                        r.id === reel.id
+                                          ? { ...r, posterSrc: url }
+                                          : r,
+                                      ),
+                                    }));
+                                  },
+                                );
+                              }
+                              e.currentTarget.value = '';
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <button
+                        type="button"
+                        className="adm-btn adm-btn--danger adm-btn--sm"
+                        onClick={() =>
+                          updateDraft((prev) => ({
+                            ...prev,
+                            liveSets: prev.liveSets.filter(
+                              (r) => r.id !== reel.id,
+                            ),
+                          }))
+                        }
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}
@@ -1270,8 +1382,13 @@ export default function AdminPortalPage() {
         {activeTab === 'work' && (
           <section className="adm-section" aria-label="Manage Work and Mixes">
             <form className="adm-panel" onSubmit={handleAddWorkItem}>
-              <h2 className="adm-panel-title">Add Work Card</h2>
-              <div className="adm-form-grid">
+              <div className="adm-panel-head">
+                <h2 className="adm-panel-title">Add Work Card</h2>
+                <p className="adm-panel-hint">
+                  Appears in the &ldquo;My Work Includes&rdquo; showcase.
+                </p>
+              </div>
+              <div className="adm-form-grid adm-form-grid--asymmetric">
                 <label className="adm-field">
                   <span>Title</span>
                   <input
@@ -1281,7 +1398,7 @@ export default function AdminPortalPage() {
                     placeholder="e.g. BRAND LAUNCHES"
                   />
                 </label>
-                <label className="adm-field adm-field--wide">
+                <label className="adm-field">
                   <span>Description</span>
                   <input
                     type="text"
@@ -1290,33 +1407,46 @@ export default function AdminPortalPage() {
                     placeholder="Describe this service category..."
                   />
                 </label>
-                <label className="adm-field">
-                  <span>Image URL</span>
-                  <input
-                    type="text"
-                    value={newWorkImageUrl}
-                    onChange={(e) => setNewWorkImageUrl(e.target.value)}
-                    placeholder="https://... or upload image"
-                  />
-                </label>
-                <label className="adm-upload-btn">
-                  <span>Upload Image</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        void runUpload(file, 'image', 'work', setNewWorkImageUrl);
-                      }
-                      e.currentTarget.value = '';
-                    }}
-                  />
-                </label>
+                <div className="adm-field adm-field--full">
+                  <span className="adm-field-label">Image URL or Upload</span>
+                  <div className="adm-url-upload-row">
+                    <input
+                      type="text"
+                      aria-label="Work card image URL"
+                      value={newWorkImageUrl}
+                      onChange={(e) => setNewWorkImageUrl(e.target.value)}
+                      placeholder="https://... or upload image file"
+                    />
+                    <label className="adm-upload-btn">
+                      <span>Upload Image</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void runUpload(
+                              file,
+                              'image',
+                              'work',
+                              setNewWorkImageUrl,
+                            );
+                          }
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
               </div>
-              <button type="submit" className="adm-btn adm-btn--primary">
-                + Add Work Card
-              </button>
+              <div className="adm-form-footer">
+                <span className="adm-panel-hint">
+                  Titles are automatically formatted in uppercase.
+                </span>
+                <button type="submit" className="adm-btn adm-btn--primary">
+                  + Add Work Card
+                </button>
+              </div>
             </form>
 
             <h2 className="adm-subheading">My Work Includes Cards</h2>
@@ -1381,29 +1511,31 @@ export default function AdminPortalPage() {
                     </label>
                   </div>
                   <div className="adm-card-actions">
-                    <label className="adm-upload-btn adm-upload-btn--sm">
-                      <span>Replace Photo</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            void runUpload(file, 'image', 'work', (url) => {
-                              updateDraft((prev) => ({
-                                ...prev,
-                                workItems: prev.workItems.map((w) =>
-                                  w.id === work.id
-                                    ? { ...w, imageSrc: url }
-                                    : w,
-                                ),
-                              }));
-                            });
-                          }
-                          e.currentTarget.value = '';
-                        }}
-                      />
-                    </label>
+                    <div className="adm-card-actions-group">
+                      <label className="adm-upload-btn adm-upload-btn--sm">
+                        <span>Replace Photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              void runUpload(file, 'image', 'work', (url) => {
+                                updateDraft((prev) => ({
+                                  ...prev,
+                                  workItems: prev.workItems.map((w) =>
+                                    w.id === work.id
+                                      ? { ...w, imageSrc: url }
+                                      : w,
+                                  ),
+                                }));
+                              });
+                            }
+                            e.currentTarget.value = '';
+                          }}
+                        />
+                      </label>
+                    </div>
                     <button
                       type="button"
                       className="adm-btn adm-btn--danger adm-btn--sm"
@@ -1508,13 +1640,41 @@ export default function AdminPortalPage() {
             <div className="adm-cards-grid">
               <article className="adm-card">
                 <div className="adm-thumb-wrap adm-thumb-wrap--video">
-                  <video
-                    src={draft.youtube.clipVideoSrc}
-                    poster={draft.youtube.posterSrc}
-                    controls
-                    preload="metadata"
-                    playsInline
-                  />
+                  {previewVideos['__youtube__'] ? (
+                    <>
+                      <video
+                        src={draft.youtube.clipVideoSrc}
+                        poster={draft.youtube.posterSrc}
+                        controls
+                        autoPlay
+                        playsInline
+                      />
+                      <button
+                        type="button"
+                        className="adm-preview-btn adm-preview-btn--top"
+                        aria-label="Close Live in Hong Kong video preview"
+                        onClick={() => togglePreview('__youtube__')}
+                      >
+                        Close
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <img
+                        src={draft.youtube.posterSrc}
+                        alt="Live in Hong Kong clip poster"
+                        loading="lazy"
+                      />
+                      <button
+                        type="button"
+                        className="adm-preview-btn"
+                        aria-label="Play Live in Hong Kong clip preview"
+                        onClick={() => togglePreview('__youtube__')}
+                      >
+                        Play Preview
+                      </button>
+                    </>
+                  )}
                 </div>
                 <div className="adm-card-fields">
                   <h2 className="adm-card-heading">Live in Hong Kong Clip</h2>
@@ -1562,56 +1722,86 @@ export default function AdminPortalPage() {
                   </label>
                 </div>
                 <div className="adm-card-actions">
-                  <label className="adm-upload-btn adm-upload-btn--sm">
-                    <span>Upload Clip Video</span>
-                    <input
-                      type="file"
-                      accept="video/mp4,video/webm,video/quicktime"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          void runUpload(file, 'video', 'youtube', (url) => {
-                            updateDraft((prev) => ({
-                              ...prev,
-                              youtube: { ...prev.youtube, clipVideoSrc: url },
-                            }));
-                          });
-                        }
-                        e.currentTarget.value = '';
-                      }}
-                    />
-                  </label>
-                  <label className="adm-upload-btn adm-upload-btn--sm">
-                    <span>Upload Poster</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          void runUpload(file, 'image', 'youtube', (url) => {
-                            updateDraft((prev) => ({
-                              ...prev,
-                              youtube: { ...prev.youtube, posterSrc: url },
-                            }));
-                          });
-                        }
-                        e.currentTarget.value = '';
-                      }}
-                    />
-                  </label>
+                  <div className="adm-card-actions-group">
+                    <label className="adm-upload-btn adm-upload-btn--sm">
+                      <span>Upload Clip Video</span>
+                      <input
+                        type="file"
+                        accept="video/mp4,video/webm,video/quicktime"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void runUpload(file, 'video', 'youtube', (url) => {
+                              updateDraft((prev) => ({
+                                ...prev,
+                                youtube: { ...prev.youtube, clipVideoSrc: url },
+                              }));
+                            });
+                          }
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                    <label className="adm-upload-btn adm-upload-btn--sm">
+                      <span>Upload Poster</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void runUpload(file, 'image', 'youtube', (url) => {
+                              updateDraft((prev) => ({
+                                ...prev,
+                                youtube: { ...prev.youtube, posterSrc: url },
+                              }));
+                            });
+                          }
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
                 </div>
               </article>
 
               <article className="adm-card">
                 <div className="adm-thumb-wrap adm-thumb-wrap--video">
-                  <video
-                    src={draft.booking.heroVideoSrc}
-                    poster={draft.booking.heroPosterSrc}
-                    controls
-                    preload="metadata"
-                    playsInline
-                  />
+                  {previewVideos['__booking__'] ? (
+                    <>
+                      <video
+                        src={draft.booking.heroVideoSrc}
+                        poster={draft.booking.heroPosterSrc}
+                        controls
+                        autoPlay
+                        playsInline
+                      />
+                      <button
+                        type="button"
+                        className="adm-preview-btn adm-preview-btn--top"
+                        aria-label="Close Booking Hero video preview"
+                        onClick={() => togglePreview('__booking__')}
+                      >
+                        Close
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <img
+                        src={draft.booking.heroPosterSrc}
+                        alt="Booking page hero video poster"
+                        loading="lazy"
+                      />
+                      <button
+                        type="button"
+                        className="adm-preview-btn"
+                        aria-label="Play Booking Hero video preview"
+                        onClick={() => togglePreview('__booking__')}
+                      >
+                        Play Preview
+                      </button>
+                    </>
+                  )}
                 </div>
                 <div className="adm-card-fields">
                   <h2 className="adm-card-heading">Booking Page Hero Video</h2>
@@ -1659,44 +1849,46 @@ export default function AdminPortalPage() {
                   </label>
                 </div>
                 <div className="adm-card-actions">
-                  <label className="adm-upload-btn adm-upload-btn--sm">
-                    <span>Upload Hero Video</span>
-                    <input
-                      type="file"
-                      accept="video/mp4,video/webm,video/quicktime"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          void runUpload(file, 'video', 'booking', (url) => {
-                            updateDraft((prev) => ({
-                              ...prev,
-                              booking: { ...prev.booking, heroVideoSrc: url },
-                            }));
-                          });
-                        }
-                        e.currentTarget.value = '';
-                      }}
-                    />
-                  </label>
-                  <label className="adm-upload-btn adm-upload-btn--sm">
-                    <span>Upload Poster</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          void runUpload(file, 'image', 'booking', (url) => {
-                            updateDraft((prev) => ({
-                              ...prev,
-                              booking: { ...prev.booking, heroPosterSrc: url },
-                            }));
-                          });
-                        }
-                        e.currentTarget.value = '';
-                      }}
-                    />
-                  </label>
+                  <div className="adm-card-actions-group">
+                    <label className="adm-upload-btn adm-upload-btn--sm">
+                      <span>Upload Hero Video</span>
+                      <input
+                        type="file"
+                        accept="video/mp4,video/webm,video/quicktime"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void runUpload(file, 'video', 'booking', (url) => {
+                              updateDraft((prev) => ({
+                                ...prev,
+                                booking: { ...prev.booking, heroVideoSrc: url },
+                              }));
+                            });
+                          }
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                    <label className="adm-upload-btn adm-upload-btn--sm">
+                      <span>Upload Poster</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void runUpload(file, 'image', 'booking', (url) => {
+                              updateDraft((prev) => ({
+                                ...prev,
+                                booking: { ...prev.booking, heroPosterSrc: url },
+                              }));
+                            });
+                          }
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
                 </div>
               </article>
             </div>
