@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './BrandHeroSection.css';
 import { SOCIAL_PROFILES } from '../data/socials';
 import { SocialIcon } from '../components/SocialIcons';
+import { useSiteMedia } from '../context/useSiteMedia';
 
 interface BrandHeroSectionProps {
   modelSrc?: string;
@@ -42,10 +43,13 @@ function CornerTarget({ className }: { className: string }) {
 }
 
 export function BrandHeroSection({
-  modelSrc = '/images/hero-portrait-hershe.png',
-  modelAlt = 'DJ Hershe Choco portrait',
+  modelSrc,
+  modelAlt,
 }: BrandHeroSectionProps) {
+  const { media } = useSiteMedia();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const resolvedModelSrc = modelSrc ?? media.hero.modelSrc;
+  const resolvedModelAlt = modelAlt ?? media.hero.modelAlt;
 
   useEffect(() => {
     if (!mobileNavOpen) return;
@@ -210,8 +214,8 @@ export function BrandHeroSection({
           <div className="oh-subject-wrap">
             <img
               className="oh-subject-img"
-              src={modelSrc}
-              alt={modelAlt}
+              src={resolvedModelSrc}
+              alt={resolvedModelAlt}
               width={833}
               height={815}
               fetchPriority="high"

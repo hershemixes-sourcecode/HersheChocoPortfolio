@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrandHeroSection } from './sections/BrandHeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { WorkIncludesSection } from './sections/WorkIncludesSection';
@@ -11,6 +11,9 @@ import { FaqSection } from './sections/FaqSection';
 import { GallerySection } from './sections/GallerySection';
 import { FooterSection } from './sections/FooterSection';
 import { BookingPage } from './pages/BookingPage';
+
+const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
+const SECRET_ADMIN_PATH = '/studio-hershe-9x4k';
 
 function normalizePathname(path: string): string {
   const trimmed = path.replace(/\/+$/, '');
@@ -38,12 +41,17 @@ export function App() {
   const mainRef = useRef<HTMLElement | null>(null);
 
   const isBookingRoute = pathname === '/booking';
+  const isAdminRoute = pathname === SECRET_ADMIN_PATH;
 
   useEffect(() => {
-    document.title = isBookingRoute
-      ? 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings'
-      : 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
-  }, [isBookingRoute]);
+    if (isAdminRoute) {
+      document.title = 'Studio Vault | Hershe Choco Media Admin';
+    } else {
+      document.title = isBookingRoute
+        ? 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings'
+        : 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
+    }
+  }, [isAdminRoute, isBookingRoute]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -82,7 +90,13 @@ export function App() {
       if (url.origin !== window.location.origin) return;
 
       const targetPath = normalizePathname(url.pathname);
-      if (targetPath !== '/' && targetPath !== '/booking') return;
+      if (
+        targetPath !== '/' &&
+        targetPath !== '/booking' &&
+        targetPath !== SECRET_ADMIN_PATH
+      ) {
+        return;
+      }
 
       // Let native hash scrolling handle same-page hash navigation
       if (targetPath === pathname && url.hash) {
@@ -104,7 +118,7 @@ export function App() {
   }, [pathname]);
 
   useEffect(() => {
-    if (isBookingRoute) return;
+    if (isBookingRoute || isAdminRoute) return;
 
     scrollToCurrentHash();
 
@@ -144,7 +158,15 @@ export function App() {
 
     sections.slice(1).forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [isBookingRoute]);
+  }, [isAdminRoute, isBookingRoute]);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense fallback={null}>
+        <AdminPortalPage />
+      </Suspense>
+    );
+  }
 
   if (isBookingRoute) {
     return <BookingPage />;

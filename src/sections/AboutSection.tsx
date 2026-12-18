@@ -1,4 +1,5 @@
 import './AboutSection.css';
+import { useSiteMedia } from '../context/useSiteMedia';
 
 interface AboutSectionProps {
   portraitSrc?: string;
@@ -8,11 +9,16 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({
-  portraitSrc = '/images/about-hershe.jpg',
-  portraitAlt = 'Hershe Choco leaning against vinyl record shelves in leather jacket',
-  boothSrc = '/images/hershe-music.jpg',
-  boothAlt = 'Hershe Choco portrait beside vinyl record crates',
+  portraitSrc,
+  portraitAlt,
+  boothSrc,
+  boothAlt,
 }: AboutSectionProps) {
+  const { media } = useSiteMedia();
+  const resolvedPortraitSrc = portraitSrc ?? media.about.portraitSrc;
+  const resolvedPortraitAlt = portraitAlt ?? media.about.portraitAlt;
+  const resolvedBoothSrc = boothSrc ?? media.about.boothSrc;
+  const resolvedBoothAlt = boothAlt ?? media.about.boothAlt;
   return (
     <>
       {/* About Section 1 of 2 */}
@@ -64,8 +70,8 @@ export function AboutSection({
                 <div className="ab-card-photo-wrap">
                   <img
                     className="ab-card-photo ab-card-photo--vinyl"
-                    src={portraitSrc}
-                    alt={portraitAlt}
+                    src={resolvedPortraitSrc}
+                    alt={resolvedPortraitAlt}
                     width={1152}
                     height={864}
                     loading="lazy"
@@ -187,8 +193,8 @@ export function AboutSection({
                 <div className="ab-card-photo-wrap">
                   <img
                     className="ab-card-photo ab-card-photo--booth"
-                    src={boothSrc}
-                    alt={boothAlt}
+                    src={resolvedBoothSrc}
+                    alt={resolvedBoothAlt}
                     width={1152}
                     height={864}
                     loading="lazy"

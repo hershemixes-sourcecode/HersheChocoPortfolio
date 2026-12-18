@@ -1,74 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSiteMedia } from '../context/useSiteMedia';
+import type { VideoCardItem } from '../data/siteMedia';
 import './ProductVideographySection.css';
 
-export interface VideoCardItem {
-  id: string;
-  clientName: string;
-  details: string;
-  videoSrc: string;
-  posterSrc: string;
-}
-
-const LIVE_SET_ITEMS: VideoCardItem[] = [
-  {
-    id: 'zinger-live',
-    clientName: 'Zinger Live Music',
-    details:
-      'Open format club night blending commercial house, pop, K-pop, and R&B with high-energy crowd interaction.',
-    videoSrc:
-      'https://framerusercontent.com/assets/tdOj3MMi23OxP7AfoMpN5Bh5O74.mp4',
-    posterSrc:
-      'https://framerusercontent.com/images/mLgr8m6ia2tKK3CiaiDv3mgAI.jpg?scale-down-to=1024',
-  },
-  {
-    id: 'yume-bar',
-    clientName: 'Yume Bar HK',
-    details:
-      'Peak-hour tech house and vocal edits tailored for intimate Hong Kong nightlife and late-night dancefloors.',
-    videoSrc:
-      'https://framerusercontent.com/assets/Is1UN6IdxHD82AuMTMsmk8GcnhE.mp4',
-    posterSrc:
-      'https://framerusercontent.com/images/vZnomPxR7Y1AxzPVUuzi9J75xU.jpg?scale-down-to=1024',
-  },
-  {
-    id: 'disneyland-hotel',
-    clientName: 'HK Disneyland Hotel',
-    details:
-      'Corporate ballroom gala and chill house dinner soundtrack shifting smoothly into dancefloor celebration.',
-    videoSrc:
-      'https://framerusercontent.com/assets/qLaSbGnLibOlmpD7dTc16nXRewE.mp4',
-    posterSrc:
-      'https://framerusercontent.com/images/QawicgAzVIj505wyFCAVr6SXA.jpg?scale-down-to=1024',
-  },
-  {
-    id: 'crushed-wine-bar',
-    clientName: 'Crushed Wine & Bar',
-    details:
-      'Jazz deep house and lounge mixtape session paired with warm soulful vocals and effortless transitions.',
-    videoSrc:
-      'https://framerusercontent.com/assets/8JCgnW5mpUAdVBtPwDssPELGMI.mp4',
-    posterSrc:
-      'https://framerusercontent.com/images/qN82BP2BteOubSsxj4rQo8XjS0.jpg?scale-down-to=1024',
-  },
-  {
-    id: 'sonic-kitchen',
-    clientName: 'Sonic Kitchen HK',
-    details:
-      'Electro house and open format DJ set driven by live room reading, guest requests, and seamless mixes.',
-    videoSrc:
-      'https://framerusercontent.com/assets/Q1XrWHdZuJscwp9CmnXNqsGQi2w.mp4',
-    posterSrc:
-      'https://framerusercontent.com/images/nicVeQkMWy06Ztr9kLPBFxPn4.jpg?scale-down-to=1024',
-  },
-];
+export type { VideoCardItem };
 
 interface ProductVideographySectionProps {
   items?: VideoCardItem[];
 }
 
 export function ProductVideographySection({
-  items = LIVE_SET_ITEMS,
+  items,
 }: ProductVideographySectionProps) {
+  const { media } = useSiteMedia();
+  const resolvedItems = items ?? media.liveSets;
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [postersVisible, setPostersVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -142,7 +87,7 @@ export function ProductVideographySection({
         </header>
 
         <div className="pv-grid">
-          {items.map((item) => {
+          {resolvedItems.map((item) => {
             const isPlaying = playingId === item.id;
             return (
               <article key={item.id} className="pv-card">

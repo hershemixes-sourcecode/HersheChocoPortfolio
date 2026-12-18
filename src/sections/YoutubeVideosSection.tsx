@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSiteMedia } from '../context/useSiteMedia';
 import './YoutubeVideosSection.css';
-
-const FEATURED_CLIP_VIDEO = '/videos/live-hk-clip.mp4';
-const FEATURED_YOUTUBE_POSTER =
-  'https://i.ytimg.com/vi/FMSy4EOaUGw/sddefault.jpg';
 
 interface YoutubeVideosSectionProps {
   liveVideoUrl?: string;
@@ -12,10 +9,14 @@ interface YoutubeVideosSectionProps {
 }
 
 export function YoutubeVideosSection({
-  liveVideoUrl = 'https://www.youtube.com/@hershemix',
+  liveVideoUrl,
   filmVideoUrl,
   totalFilms = 3,
 }: YoutubeVideosSectionProps) {
+  const { media } = useSiteMedia();
+  const resolvedClipVideo = media.youtube.clipVideoSrc;
+  const resolvedPoster = media.youtube.posterSrc;
+  const resolvedLiveVideoUrl = liveVideoUrl ?? media.youtube.liveVideoUrl;
   const [activeSlot, setActiveSlot] = useState<'live' | 'film' | null>(null);
   const [soundOn, setSoundOn] = useState(false);
   const [inView, setInView] = useState(false);
@@ -82,8 +83,8 @@ export function YoutubeVideosSection({
               <video
                 ref={previewVideoRef}
                 className="yt-main-media"
-                src={FEATURED_CLIP_VIDEO}
-                poster={FEATURED_YOUTUBE_POSTER}
+                src={resolvedClipVideo}
+                poster={resolvedPoster}
                 width={1280}
                 height={720}
                 autoPlay={inView}
@@ -102,10 +103,10 @@ export function YoutubeVideosSection({
             </div>
 
             <div className="yt-main-controls">
-              {liveVideoUrl ? (
+              {resolvedLiveVideoUrl ? (
                 <a
                   className="yt-watch-live-btn"
-                  href={liveVideoUrl}
+                  href={resolvedLiveVideoUrl}
                   target="_blank"
                   rel="noreferrer"
                 >

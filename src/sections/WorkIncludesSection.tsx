@@ -1,74 +1,17 @@
+import { useSiteMedia } from '../context/useSiteMedia';
+import type { WorkItem } from '../data/siteMedia';
 import './WorkIncludesSection.css';
 
-export interface WorkItem {
-  id: string;
-  title: string;
-  description: string;
-  imageSrc: string;
-  imageAlt: string;
-}
-
-const DEFAULT_WORK_ITEMS: WorkItem[] = [
-  {
-    id: 'open-format-club-sets',
-    title: 'OPEN FORMAT DJ SETS',
-    description:
-      'Deep, tech, electro, Afro and jazz house, UK garage, chill house, pop, K-pop, R&B, and indie mixed to suit your crowd and timeline.',
-    imageSrc: '/images/work-open-format.jpg',
-    imageAlt: 'Pioneer DJ controller and illuminated deck screen for Open Format DJ sets',
-  },
-  {
-    id: 'corporate-hotel-events',
-    title: 'CORPORATE & HOTEL EVENTS',
-    description:
-      'Tailored soundtracks for ballroom galas, brand launches, and luxury hotel dinners, from the Hong Kong Disneyland Hotel to corporate stages.',
-    imageSrc:
-      'https://framerusercontent.com/images/WKIqiYH3RbqeKdcHqWMJFu1xPA.jpg?scale-down-to=1024',
-    imageAlt: 'Hershe performing at a Hong Kong corporate ballroom gala',
-  },
-  {
-    id: 'bars-club-nights',
-    title: 'BARS & CLUB NIGHTS',
-    description:
-      'Reading the room in real time across Zinger, Yume Bar, Sonic Kitchen, Crushed Wine & Bar, and Gweilo to keep the dancefloor buzzing.',
-    imageSrc: '/images/work-bars-clubs.jpg',
-    imageAlt: 'Hershe DJing beneath neon booth signage during a blue-lit bar night',
-  },
-  {
-    id: 'weddings-private-parties',
-    title: 'WEDDINGS & PRIVATE PARTIES',
-    description:
-      'Personalised playlists built around your favourite songs and special guest requests, shifting seamlessly from dinner to the last track.',
-    imageSrc: '/images/work-weddings-parties.jpg',
-    imageAlt: 'Hershe DJing an intimate indoor set beneath neon signage for private parties',
-  },
-  {
-    id: 'recorded-mixes-edits',
-    title: 'RECORDED MIXES & HERSHE EDITS',
-    description:
-      'Every live set is recorded and edited by Hershe, spanning chill house dinners, jazz deep house, tech house, UKG, and Miami bass.',
-    imageSrc:
-      'https://framerusercontent.com/images/SQQpahMCA77Wna0tdFe6c28GTo.jpg?scale-down-to=1024',
-    imageAlt: 'Studio vocal microphone and recorded DJ mix setup',
-  },
-  {
-    id: 'consultation-crowd-engagement',
-    title: 'CONSULTATION & CROWD ENGAGEMENT',
-    description:
-      'Every booking begins with a timeline & vibe consultation, delivered live with smooth genre transitions and interactive crowd energy.',
-    imageSrc:
-      'https://framerusercontent.com/images/vQvbTeFQC3WRYCRwh6dYSQ5qFIA.jpg?scale-down-to=1024',
-    imageAlt: 'Hershe connecting with an energetic dancefloor crowd during a live set',
-  },
-];
+export type { WorkItem };
 
 interface WorkIncludesSectionProps {
   items?: WorkItem[];
 }
 
-export function WorkIncludesSection({
-  items = DEFAULT_WORK_ITEMS,
-}: WorkIncludesSectionProps) {
+export function WorkIncludesSection({ items }: WorkIncludesSectionProps) {
+  const { media } = useSiteMedia();
+  const resolvedItems = items ?? media.workItems;
+
   return (
     <section
       id="work"
@@ -91,7 +34,7 @@ export function WorkIncludesSection({
         </header>
 
         <div className="work-grid">
-          {items.map((item) => (
+          {resolvedItems.map((item) => (
             <article key={item.id} className="work-card" data-work-id={item.id}>
               <div className="work-thumb-frame">
                 <div className="work-thumb-clip">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SOCIAL_PROFILES } from '../data/socials';
 import { SocialIcon } from '../components/SocialIcons';
 import { FooterSection } from '../sections/FooterSection';
+import { useSiteMedia } from '../context/useSiteMedia';
 import './BookingPage.css';
 
 interface BookingFormState {
@@ -37,8 +38,6 @@ const INITIAL_FORM: BookingFormState = {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LIVE_VIDEO_YOUTUBE_ID = 'FMSy4EOaUGw';
-const LIVE_VIDEO_EMBED = `https://www.youtube.com/embed/${LIVE_VIDEO_YOUTUBE_ID}?autoplay=1&rel=0`;
-const LIVE_VIDEO_POSTER = `https://i.ytimg.com/vi/${LIVE_VIDEO_YOUTUBE_ID}/sddefault.jpg`;
 const HERO_STAGE_VIDEO = '/videos/contact-hero-hershe.mp4';
 const HERO_STAGE_POSTER = '/images/contact-hero-hershe.jpg';
 
@@ -60,6 +59,12 @@ function CopyIcon() {
 }
 
 export function BookingPage() {
+  const { media } = useSiteMedia();
+  const liveYoutubeId = media.booking.youtubeVideoId || LIVE_VIDEO_YOUTUBE_ID;
+  const liveVideoEmbed = `https://www.youtube.com/embed/${liveYoutubeId}?autoplay=1&rel=0`;
+  const liveVideoPoster = `https://i.ytimg.com/vi/${liveYoutubeId}/sddefault.jpg`;
+  const heroStageVideo = media.booking.heroVideoSrc || HERO_STAGE_VIDEO;
+  const heroStagePoster = media.booking.heroPosterSrc || HERO_STAGE_POSTER;
   const [form, setForm] = useState<BookingFormState>(INITIAL_FORM);
   const [touched, setTouched] = useState<Record<keyof FieldErrors, boolean>>({
     name: false,
@@ -259,8 +264,8 @@ export function BookingPage() {
         <video
           ref={heroVideoRef}
           className="bk-top-img"
-          src={HERO_STAGE_VIDEO}
-          poster={HERO_STAGE_POSTER}
+          src={heroStageVideo}
+          poster={heroStagePoster}
           width={1280}
           height={720}
           autoPlay
@@ -561,7 +566,7 @@ export function BookingPage() {
               {isPlayingLive ? (
                 <iframe
                   className="bk-performance-media"
-                  src={LIVE_VIDEO_EMBED}
+                  src={liveVideoEmbed}
                   title="Hershe Choco Live DJ Set at Sonic Kitchen on YouTube"
                   allow="autoplay; encrypted-media; picture-in-picture"
                   allowFullScreen
@@ -569,7 +574,7 @@ export function BookingPage() {
               ) : (
                 <img
                   className="bk-performance-media bk-performance-img"
-                  src={LIVE_VIDEO_POSTER}
+                  src={liveVideoPoster}
                   alt="Hershe Choco live DJ set at Sonic Kitchen on YouTube"
                   width={640}
                   height={480}

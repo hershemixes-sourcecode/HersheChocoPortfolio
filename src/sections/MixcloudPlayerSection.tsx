@@ -1,21 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSiteMedia } from '../context/useSiteMedia';
+import type { MixcloudTrack } from '../data/siteMedia';
 import './MixcloudPlayerSection.css';
 
-const MIXCLOUD_WIDGET_ORIGIN = 'https://player-widget.mixcloud.com';
+export type { MixcloudTrack };
 
-export interface MixcloudTrack {
-  id: string;
-  genres: string;
-  filterGenres: readonly string[];
-  headline: string;
-  listTitle: string;
-  title: string;
-  duration: string;
-  durationSeconds: number;
-  coverSrc: string;
-  mixcloudKey: string;
-  mixcloudUrl: string;
-}
+const MIXCLOUD_WIDGET_ORIGIN = 'https://player-widget.mixcloud.com';
 
 const GENRE_FILTERS = [
   'ALL',
@@ -27,117 +17,6 @@ const GENRE_FILTERS = [
 ] as const;
 
 type GenreFilter = (typeof GENRE_FILTERS)[number];
-
-const HERSHE_TRACKS: MixcloudTrack[] = [
-  {
-    id: 'miami-bass-jersey-club',
-    genres: 'MIAMI BASS · JERSEY CLUB · HIP-HOP',
-    filterGenres: ['HIP-HOP / BASS'],
-    headline: 'MIAMI BASS & JERSEY CLUB',
-    listTitle: 'Miami Bass & Jersey Club',
-    title: 'Miami Bass & Jersey Club Hiphop Hershe Edit',
-    duration: '1:01:18',
-    durationSeconds: 3678,
-    coverSrc:
-      'https://framerusercontent.com/images/09Sufrh4VVjRmlexePmPoKnM8YU.jpg?scale-down-to=640',
-    mixcloudKey: '/hershemusic/miami-bass-jersey-club-hiphop-hershe-edit/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/miami-bass-jersey-club-hiphop-hershe-edit/',
-  },
-  {
-    id: 'zinger-halloween-open-format',
-    genres: 'COMMERCIAL HOUSE · POP · K-POP · R&B',
-    filterGenres: ['OPEN FORMAT', 'HOUSE'],
-    headline: 'ZINGER HALLOWEEN PARTY',
-    listTitle: 'Zinger Halloween Party · Open Format',
-    title: 'Commercial House / Pop / K-pop / R&B (Hershe Edit)',
-    duration: '1:15:32',
-    durationSeconds: 4532,
-    coverSrc:
-      'https://framerusercontent.com/images/vQvbTeFQC3WRYCRwh6dYSQ5qFIA.jpg?scale-down-to=640',
-    mixcloudKey: '/hershemusic/zinger-halloween-party-2026-open-format/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/zinger-halloween-party-2026-open-format/',
-  },
-  {
-    id: 'gweilo-ukg-bassline',
-    genres: 'UK GARAGE · BASSLINE · JAZZ DEEP HOUSE',
-    filterGenres: ['UK GARAGE', 'HOUSE'],
-    headline: 'GWEILO BEER HONG KONG',
-    listTitle: 'Gweilo Beer HK · UKG & Deep House',
-    title: 'UKG Bassline / Jazz Deep House (Hershe Edit)',
-    duration: '2:49:18',
-    durationSeconds: 10158,
-    coverSrc:
-      'https://framerusercontent.com/images/Pi5sg1HZaZOoOSFEzwgQcJV7Zg.jpg?scale-down-to=640',
-    mixcloudKey: '/hershemusic/gweilo-beer-hong-kong-uk-garage-basslinehershe/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/gweilo-beer-hong-kong-uk-garage-basslinehershe/',
-  },
-  {
-    id: 'crushed-wine-bar-jazz-deep-house',
-    genres: 'JAZZ DEEP HOUSE · LOUNGE MIXTAPE',
-    filterGenres: ['HOUSE'],
-    headline: 'CRUSHED WINE BAR HK',
-    listTitle: 'Crushed Wine Bar · Jazz Deep House',
-    title: 'Jazz Deep House (Hershe Edit)',
-    duration: '56:37',
-    durationSeconds: 3397,
-    coverSrc:
-      'https://framerusercontent.com/images/qCu4S4XnkIUvSoeo2L5qMyDJlM.jpg?scale-down-to=640',
-    mixcloudKey:
-      '/hershemusic/crushed-wine-bar-hong-kong-mixtape-jazz-deep-househershe/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/crushed-wine-bar-hong-kong-mixtape-jazz-deep-househershe/',
-  },
-  {
-    id: 'yume-bar-tech-house',
-    genres: 'TECH HOUSE · CLUB SET',
-    filterGenres: ['TECH HOUSE', 'HOUSE'],
-    headline: 'YUME BAR HONG KONG',
-    listTitle: 'Yume Bar HK · Tech House',
-    title: 'Tech House (Hershe Edit)',
-    duration: '1:01:58',
-    durationSeconds: 3718,
-    coverSrc:
-      'https://framerusercontent.com/images/BanR1doNNi5c3UmlhJghVsezZ2w.jpg?scale-down-to=640',
-    mixcloudKey: '/hershemusic/yume-bar-hong-kong-set-tech-house-hershe-edit/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/yume-bar-hong-kong-set-tech-house-hershe-edit/',
-  },
-  {
-    id: 'sonic-kitchen-electro-house',
-    genres: 'ELECTRO HOUSE · OPEN FORMAT',
-    filterGenres: ['HOUSE', 'OPEN FORMAT'],
-    headline: 'SONIC KITCHEN #1',
-    listTitle: 'Sonic Kitchen #1 · Electro House',
-    title: 'Electro House / Open Format (Hershe Edit)',
-    duration: '44:47',
-    durationSeconds: 2687,
-    coverSrc:
-      'https://framerusercontent.com/images/TfNDdeQOgIwhe3rtLLY2aMr4.jpg?scale-down-to=640',
-    mixcloudKey:
-      '/hershemusic/sonic-kitchen-1-electro-houseopenformat-hershe-edit/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/sonic-kitchen-1-electro-houseopenformat-hershe-edit/',
-  },
-  {
-    id: 'disney-chill-house',
-    genres: 'CHILL HOUSE · DINNER BALLROOM SET',
-    filterGenres: ['HOUSE'],
-    headline: 'DISNEYLAND HOTEL SET',
-    listTitle: 'Disneyland Hotel · Chill House',
-    title: 'Chill House (Hershe Edit)',
-    duration: '35:17',
-    durationSeconds: 2117,
-    coverSrc:
-      'https://framerusercontent.com/images/WKIqiYH3RbqeKdcHqWMJFu1xPA.jpg?scale-down-to=640',
-    mixcloudKey:
-      '/hershemusic/disney-land-hotel-dinner-set-chill-house-hershe-edit/',
-    mixcloudUrl:
-      'https://www.mixcloud.com/hershemusic/disney-land-hotel-dinner-set-chill-house-hershe-edit/',
-  },
-];
 
 function buildWidgetSrc(feedKey: string, autoplay: boolean): string {
   const auto = autoplay ? '&autoplay=1' : '';
@@ -155,13 +34,15 @@ function formatTime(totalSeconds: number): string {
 }
 
 export function MixcloudPlayerSection() {
+  const { media } = useSiteMedia();
+  const tracks = media.mixes;
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeGenre, setActiveGenre] = useState<GenreFilter>('ALL');
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
   const [engineSrc, setEngineSrc] = useState<string>(() =>
-    buildWidgetSrc(HERSHE_TRACKS[0].mixcloudKey, false),
+    buildWidgetSrc(tracks[0]?.mixcloudKey || '', false),
   );
 
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -171,8 +52,9 @@ export function MixcloudPlayerSection() {
   const confirmedPlayingRef = useRef(false);
   const autoplayFallbackTimerRef = useRef<number | null>(null);
 
-  const activeTrack = HERSHE_TRACKS[activeIndex];
-  const filteredTracks = HERSHE_TRACKS.map((track, originalIndex) => ({
+  const safeIndex = activeIndex < tracks.length ? activeIndex : 0;
+  const activeTrack = tracks[safeIndex] ?? tracks[0];
+  const filteredTracks = tracks.map((track, originalIndex) => ({
     track,
     originalIndex,
   })).filter(
@@ -275,7 +157,8 @@ export function MixcloudPlayerSection() {
   };
 
   const selectTrack = (index: number, shouldPlay = isPlaying) => {
-    const nextTrack = HERSHE_TRACKS[index];
+    const nextTrack = tracks[index];
+    if (!nextTrack) return;
     setActiveIndex(index);
     setElapsedSec(0);
     setCopiedLink(false);
