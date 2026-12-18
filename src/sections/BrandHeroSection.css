@@ -375,36 +375,18 @@
   max-block-size: clamp(22rem, 64dvh, 38rem);
   object-fit: contain;
   filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.14));
-  -webkit-mask-image:
-    linear-gradient(
-      to bottom,
-      #000000 80%,
-      rgba(0, 0, 0, 0.5) 93%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to right,
-      transparent 0%,
-      #000000 5%,
-      #000000 95%,
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(
-      to bottom,
-      #000000 80%,
-      rgba(0, 0, 0, 0.5) 93%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to right,
-      transparent 0%,
-      #000000 5%,
-      #000000 95%,
-      transparent 100%
-    );
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 82%,
+    rgba(0, 0, 0, 0.55) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 82%,
+    rgba(0, 0, 0, 0.55) 94%,
+    transparent 100%
+  );
 }
 
 /* Bottom 4-column editorial strip matching reference */
