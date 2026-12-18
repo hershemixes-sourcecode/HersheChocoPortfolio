@@ -255,19 +255,32 @@
   }
 
   .gal-sidebar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
   }
 
   .gal-logo-slot {
-    display: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    order: 3;
+    padding-block: 0;
+  }
+
+  .gal-logo-img {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
   }
 
   .gal-filter-list {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    flex: 1 0 100%;
+    order: 1;
     overflow-x: auto;
     scrollbar-width: none;
     inline-size: 100%;
@@ -301,6 +314,7 @@
   }
 
   .gal-need-work {
+    order: 2;
     min-block-size: 44px;
     font-size: 0.85rem;
   }
