@@ -70,8 +70,10 @@ export function ProductVideographySection({
   items = LIVE_SET_ITEMS,
 }: ProductVideographySectionProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [postersVisible, setPostersVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   useEffect(() => {
@@ -120,6 +122,38 @@ export function ProductVideographySection({
     });
   };
 
+  const handleCarouselScroll = () => {
+    const container = gridRef.current;
+    if (!container) return;
+    const cards = Array.from(container.children) as HTMLElement[];
+    if (cards.length === 0) return;
+
+    const containerCenter = container.scrollLeft + container.clientWidth / 2;
+    let closestIdx = 0;
+    let minDistance = Number.POSITIVE_INFINITY;
+    cards.forEach((card, idx) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(cardCenter - containerCenter);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = idx;
+      }
+    });
+    setActiveSlide(closestIdx);
+  };
+
+  const scrollToSlide = (targetIdx: number) => {
+    const container = gridRef.current;
+    if (!container) return;
+    const clamped = Math.max(0, Math.min(items.length - 1, targetIdx));
+    const card = container.children[clamped] as HTMLElement | undefined;
+    if (!card) return;
+    const left =
+      card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+    container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    setActiveSlide(clamped);
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -141,7 +175,12 @@ export function ProductVideographySection({
           </div>
         </header>
 
-        <div className="pv-grid">
+        <div
+          ref={gridRef}
+          className="pv-grid"
+          onScroll={handleCarouselScroll}
+          aria-label="Live DJ sets carousel"
+        >
           {items.map((item) => {
             const isPlaying = playingId === item.id;
             return (
@@ -193,13 +232,54 @@ export function ProductVideographySection({
                   </span>
                 </button>
 
-                <div className="pv-card-body">
-                  <h3 className="pv-client-name">{item.clientName}</h3>
-                  <p className="pv-client-detail">{item.details}</p>
-                </div>
+                <h3 className="pv-client-name">{item.clientName}</h3>
+                <p className="pv-client-detail">{item.details}</p>
               </article>
             );
           })}
+        </div>
+
+        <div className="pv-mobile-controls">
+          <span className="pv-swipe-meta">
+            0{activeSlide + 1} / 0{items.length} · SWIPE
+          </span>
+
+          <div className="pv-swipe-arrows" role="group" aria-label="Swipe live sets">
+            <button
+              type="button"
+              className="pv-swipe-btn"
+              onClick={() => scrollToSlide(activeSlide - 1)}
+              disabled={activeSlide === 0}
+              aria-label="Previous live set"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M14.5 6.5 9 12l5.5 5.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="pv-swipe-btn"
+              onClick={() => scrollToSlide(activeSlide + 1)}
+              disabled={activeSlide === items.length - 1}
+              aria-label="Next live set"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9.5 6.5 15 12l-5.5 5.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
