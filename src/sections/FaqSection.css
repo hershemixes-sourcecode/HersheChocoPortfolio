@@ -143,8 +143,9 @@
 @media (max-width: 900px) {
   .faq-section {
     block-size: auto;
-    min-block-size: 100dvh;
-    padding-block: 3.5rem;
+    min-block-size: auto;
+    padding-block: 2.75rem;
+    padding-inline: clamp(1.15rem, 4vw, 2rem);
   }
 
   .faq-inner {
@@ -155,5 +156,51 @@
   .faq-col--mid,
   .faq-col--right {
     padding-block-start: 0;
+  }
+
+  .faq-answer {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 600px) {
+  .faq-hero-lockup {
+    gap: 0.75rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .faq-monogram {
+    inline-size: 7.25rem;
+    block-size: 9.25rem;
+  }
+
+  .faq-letter--f {
+    font-size: 4.8rem;
+  }
+
+  .faq-letter--a {
+    font-size: 4.4rem;
+  }
+
+  .faq-letter--q {
+    font-size: 4.55rem;
+  }
+
+  .faq-heading-block {
+    padding-block-start: 0.85rem;
+  }
+
+  .faq-script {
+    font-size: 2.35rem;
+  }
+
+  .faq-subtitle {
+    font-size: 1.15rem;
+  }
+
+  .faq-answer {
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 }

@@ -150,8 +150,12 @@
 @media (max-width: 900px) {
   .work-section {
     block-size: auto;
-    min-block-size: 100dvh;
-    padding-block: 3rem;
+    min-block-size: auto;
+    padding-block: 2.75rem;
+  }
+
+  .work-inner {
+    padding-inline: clamp(1.15rem, 4vw, 2rem);
   }
 
   .work-grid {
@@ -160,16 +164,38 @@
 
   .work-thumb-frame {
     block-size: auto;
+    max-block-size: none;
     aspect-ratio: 16 / 10;
   }
 
   .work-group-label {
     white-space: normal;
+    font-size: 0.75rem;
+  }
+
+  .work-card-desc {
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 
 @media (max-width: 600px) {
+  .work-heading {
+    font-size: clamp(2.15rem, 9.6vw, 3.25rem);
+  }
+
+  .work-divider-row {
+    grid-template-columns: minmax(1rem, 1fr) auto minmax(1rem, 1fr);
+    column-gap: 0.65rem;
+  }
+
   .work-grid {
     grid-template-columns: 1fr;
+    row-gap: 1.65rem;
+  }
+
+  .work-card-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 }

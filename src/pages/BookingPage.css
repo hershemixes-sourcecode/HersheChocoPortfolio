@@ -303,6 +303,9 @@ html.is-booking-page body {
 
 .bk-intro .bk-detail-tools > a,
 .bk-mail-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -555,7 +558,8 @@ html.is-booking-page body {
   right: 4%;
   bottom: auto;
   left: auto;
-  padding: 0.6rem 0.95rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
   font-size: 0.78rem;
 }
 
@@ -572,8 +576,10 @@ html.is-booking-page body {
 }
 
 .bk-under {
-  display: inline-block;
-  padding: 0.6em 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5em 0;
   border-bottom: 1px solid currentColor;
   line-height: 1.4;
 }
@@ -592,6 +598,9 @@ html.is-booking-page body {
 }
 
 .bk-phone-sub {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.92rem;
   color: #3f424a;
 }
@@ -615,8 +624,8 @@ html.is-booking-page body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(9, 10, 12, 0.28);
   border-radius: 999px;
   color: var(--bk-ink);
@@ -713,7 +722,7 @@ html.is-booking-page body {
 
 @media (max-width: 750px) {
   :root {
-    --bk-header: 58px;
+    --bk-header: 64px;
   }
 
   .bk-topbar {
@@ -722,12 +731,12 @@ html.is-booking-page body {
   }
 
   .bk-wordmark {
-    font-size: 1.3rem;
+    font-size: clamp(0.88rem, 3.8vw, 1.15rem);
   }
 
   .bk-topbar .bk-nav-book {
-    min-height: 34px;
-    padding: 0 1.1em;
+    min-height: 44px;
+    padding: 0 1.15em;
     font-size: 0.8125rem;
   }
 
@@ -757,7 +766,7 @@ html.is-booking-page body {
   .bk-intro h1 {
     white-space: nowrap;
     margin-top: 0.44em;
-    font-size: min(13vw, 5.8rem);
+    font-size: clamp(2.5rem, 12.5vw, 5.5rem);
   }
 
   .bk-intro h1 span {
@@ -766,6 +775,7 @@ html.is-booking-page body {
 
   .bk-intro p {
     margin-top: 1.2rem;
+    font-size: 1rem;
   }
 
   .bk-promoter-grid {
@@ -789,6 +799,11 @@ html.is-booking-page body {
 
   .bk-mail-copy {
     margin-top: 0.9rem;
+  }
+
+  .bk-main .rejouice-footer {
+    min-block-size: auto;
+    padding-block-start: 2.75rem;
   }
 }
 

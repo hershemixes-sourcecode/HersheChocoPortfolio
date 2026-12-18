@@ -236,35 +236,57 @@
 @media (max-width: 767px) {
   .rejouice-footer {
     block-size: auto;
-    min-block-size: 100dvh;
-    padding-block: 2.5rem 1.75rem;
+    min-block-size: auto;
+    padding-block: 2.75rem 1.75rem;
+    padding-inline: 1.15rem;
   }
 
   .rf-top-grid {
     grid-template-columns: 1fr 1fr;
-    row-gap: 2.25rem;
+    row-gap: 2rem;
   }
 
   .rf-intro {
     grid-column: 1 / -1;
   }
 
+  .rf-cta {
+    min-block-size: 44px;
+    font-size: 0.875rem;
+  }
+
+  .rf-list {
+    gap: 0.15rem;
+  }
+
+  .rf-link {
+    min-inline-size: 48px;
+    min-block-size: 44px;
+    padding-block: 0.45rem;
+    padding-inline-end: 0.5rem;
+    font-size: 0.92rem;
+  }
+
   .rf-wave-row {
-    block-size: clamp(5rem, 15dvh, 7.5rem);
+    block-size: clamp(4.75rem, 14dvh, 7rem);
     gap: 3px;
   }
 
   .rf-wave-row--reflect {
-    block-size: clamp(3rem, 9dvh, 4.5rem);
+    block-size: clamp(2.75rem, 8.5dvh, 4.25rem);
   }
 
   .rf-wave-bar {
     min-inline-size: 3px;
   }
 
+  .rf-locations {
+    display: none;
+  }
+
   .rf-mid-grid {
     grid-template-columns: 1fr;
-    row-gap: 1rem;
+    row-gap: 0.5rem;
   }
 
   .rf-legal-col {

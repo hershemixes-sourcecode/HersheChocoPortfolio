@@ -152,6 +152,9 @@ export function App() {
 
   return (
     <main ref={mainRef} id="top">
+      <a className="skip-link" href="#about">
+        Skip to content
+      </a>
       <BrandHeroSection />
       <AboutSection />
       <WorkIncludesSection />

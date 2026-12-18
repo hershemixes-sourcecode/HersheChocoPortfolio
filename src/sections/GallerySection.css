@@ -240,8 +240,13 @@
 @media (max-width: 900px) {
   .gal-section {
     block-size: auto;
-    min-block-size: 100dvh;
-    padding-block: 3rem;
+    min-block-size: auto;
+    padding-block: 2.75rem;
+    padding-inline: clamp(1.15rem, 4vw, 2rem);
+  }
+
+  .gal-subtitle {
+    font-size: 0.75rem;
   }
 
   .gal-body {
@@ -250,9 +255,8 @@
   }
 
   .gal-sidebar {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 1rem;
   }
 
@@ -263,8 +267,42 @@
   .gal-filter-list {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    inline-size: 100%;
+    gap: 0.15rem;
+    border-block-end: 1px solid rgba(255, 253, 241, 0.16);
+  }
+
+  .gal-filter-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gal-filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    inline-size: auto;
+    min-block-size: 44px;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 253, 241, 0.65);
+  }
+
+  .gal-filter-btn.is-active {
+    background-color: transparent;
+    border-block-end-color: #fffdf1;
+    color: #fffdf1;
+    padding-inline-start: 0.7rem;
+  }
+
+  .gal-need-work {
+    min-block-size: 44px;
+    font-size: 0.85rem;
   }
 
   .gal-grid,
@@ -272,24 +310,25 @@
     block-size: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
-    grid-auto-rows: 16rem;
+    grid-auto-rows: auto;
     overflow-y: visible;
+    padding-inline-end: 0;
+  }
+
+  .gal-tile {
+    aspect-ratio: 3 / 4;
   }
 
   .gal-tile--wide {
     grid-column: span 2;
+    aspect-ratio: 16 / 10;
   }
 }
 
 @media (max-width: 540px) {
   .gal-grid,
   .gal-grid.is-filtered {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 18rem;
-  }
-
-  .gal-tile--wide {
-    grid-column: span 1;
+    gap: 0.65rem;
   }
 }
 

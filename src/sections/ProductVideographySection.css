@@ -181,8 +181,9 @@
 @media (max-width: 1100px) {
   .pv-section {
     block-size: auto;
-    min-block-size: 100dvh;
-    padding-block: 3rem;
+    min-block-size: auto;
+    padding-block: 2.75rem;
+    padding-inline: clamp(1.15rem, 4vw, 2.5rem);
   }
 
   .pv-grid {
@@ -192,23 +193,53 @@
   .pv-phone {
     block-size: auto;
     inline-size: 100%;
-    max-inline-size: 15rem;
+    max-inline-size: 15.5rem;
   }
 }
 
 @media (max-width: 700px) {
+  .pv-heading {
+    font-size: clamp(2.15rem, 9.6vw, 3.25rem);
+  }
+
+  .pv-divider-row {
+    grid-template-columns: minmax(1rem, 1fr) auto minmax(1rem, 1fr);
+    column-gap: 0.65rem;
+  }
+
   .pv-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
   }
 
   .pv-group-label {
     white-space: normal;
+    font-size: 0.75rem;
+  }
+
+  .pv-client-detail {
+    font-size: 0.85rem;
+    line-height: 1.48;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .pv-grid {
     grid-template-columns: 1fr;
+    row-gap: 2.25rem;
+  }
+
+  .pv-phone {
+    max-inline-size: min(74vw, 17rem);
+  }
+
+  .pv-client-name {
+    font-size: 1.05rem;
+  }
+
+  .pv-client-detail {
+    font-size: 0.875rem;
+    max-inline-size: 34ch;
   }
 }
 

@@ -296,11 +296,36 @@
 
 @media (max-width: 900px) {
   .ab-section {
-    padding-block: 3rem;
+    padding-inline: 1rem;
+    padding-block: 2.5rem;
+  }
+
+  .ab-section--main {
+    padding-block-end: 0;
+  }
+
+  .ab-section--story {
+    padding-block-start: 0;
   }
 
   .ab-canvas {
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 0.75rem;
+    row-gap: 1.75rem;
+  }
+
+  .ab-crop {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .ab-heading {
+    font-size: clamp(2.35rem, 11.2vw, 4.5rem);
+    letter-spacing: 0.04em;
+  }
+
+  .ab-heading--story {
+    font-size: clamp(2.1rem, 10vw, 4rem);
+    letter-spacing: 0.035em;
   }
 
   .ab-columns {
@@ -308,12 +333,24 @@
     row-gap: 2rem;
   }
 
+  .ab-copy {
+    max-inline-size: none;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
   .ab-card {
-    max-inline-size: 22rem;
+    max-inline-size: min(100%, 26rem);
+    margin-inline: auto;
   }
 
   .ab-card-photo-wrap {
-    block-size: 20rem;
+    block-size: auto;
+    aspect-ratio: 4 / 3.2;
+  }
+
+  .ab-footer-meta {
+    font-size: 0.78rem;
   }
 }
 

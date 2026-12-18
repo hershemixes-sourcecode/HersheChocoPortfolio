@@ -18,18 +18,39 @@ export function YoutubeVideosSection({
 }: YoutubeVideosSectionProps) {
   const [activeSlot, setActiveSlot] = useState<'live' | 'film' | null>(null);
   const [soundOn, setSoundOn] = useState(false);
+  const [inView, setInView] = useState(false);
   const [filmIndex, setFilmIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const video = previewVideoRef.current;
-    if (!video) return;
+    if (!video || !inView) return;
     video.muted = !soundOn;
     if (soundOn) {
       video.volume = 1;
     }
     video.play().catch(() => {});
-  }, [soundOn]);
+  }, [inView, soundOn]);
 
   const handlePrevFilm = () => {
     setFilmIndex((prev) => (prev - 1 + totalFilms) % totalFilms);
@@ -41,6 +62,7 @@ export function YoutubeVideosSection({
 
   return (
     <section
+      ref={sectionRef}
       id="youtube"
       className="yt-section"
       aria-labelledby="yt-heading"
@@ -51,29 +73,33 @@ export function YoutubeVideosSection({
             <span>LIVE IN HONGKONG</span>
           </h2>
 
-          <div
-            className="yt-main-box"
-            role="region"
-            aria-label="Featured live Hong Kong DJ clip"
-          >
-            <video
-              ref={previewVideoRef}
-              className="yt-main-media"
-              src={FEATURED_CLIP_VIDEO}
-              poster={FEATURED_YOUTUBE_POSTER}
-              autoPlay
-              loop
-              muted={!soundOn}
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-              onClick={() => setSoundOn((prev) => !prev)}
-              onEnded={(e) => {
-                e.currentTarget.currentTime = 0;
-                void e.currentTarget.play().catch(() => {});
-              }}
-            />
-            <div className="yt-main-scrim" aria-hidden="true" />
+          <div className="yt-main-stage">
+            <div
+              className="yt-main-box"
+              role="region"
+              aria-label="Featured live Hong Kong DJ clip"
+            >
+              <video
+                ref={previewVideoRef}
+                className="yt-main-media"
+                src={FEATURED_CLIP_VIDEO}
+                poster={FEATURED_YOUTUBE_POSTER}
+                width={1280}
+                height={720}
+                autoPlay={inView}
+                loop
+                muted={!soundOn}
+                playsInline
+                preload={inView ? 'auto' : 'metadata'}
+                aria-hidden="true"
+                onClick={() => setSoundOn((prev) => !prev)}
+                onEnded={(e) => {
+                  e.currentTarget.currentTime = 0;
+                  void e.currentTarget.play().catch(() => {});
+                }}
+              />
+              <div className="yt-main-scrim" aria-hidden="true" />
+            </div>
 
             <div className="yt-main-controls">
               {liveVideoUrl ? (

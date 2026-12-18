@@ -66,8 +66,8 @@ export function AboutSection({
                     className="ab-card-photo ab-card-photo--vinyl"
                     src={portraitSrc}
                     alt={portraitAlt}
-                    width={400}
-                    height={300}
+                    width={1152}
+                    height={864}
                     loading="lazy"
                   />
                 </div>
@@ -189,8 +189,8 @@ export function AboutSection({
                     className="ab-card-photo ab-card-photo--booth"
                     src={boothSrc}
                     alt={boothAlt}
-                    width={400}
-                    height={300}
+                    width={1152}
+                    height={864}
                     loading="lazy"
                   />
                 </div>
@@ -221,10 +221,10 @@ export function AboutSection({
             </div>
           </div>
 
-          <footer className="ab-footer-meta">
+          <div className="ab-footer-meta">
             <span>EN / FIL · HONG KONG</span>
             <span>/2026</span>
-          </footer>
+          </div>
         </div>
       </section>
     </>

@@ -357,12 +357,12 @@ export function MixcloudPlayerSection() {
       />
 
       <div className="mx-inner">
-        <header className="mx-topbar">
+        <div className="mx-topbar">
           <span id="mx-section-heading" className="mx-top-label">
             DJ MIXES
           </span>
           <span className="mx-top-meta">HERSHE · 2026</span>
-        </header>
+        </div>
 
         <div className="mx-stage">
           <div className="mx-left">
@@ -374,6 +374,9 @@ export function MixcloudPlayerSection() {
                 className="mx-player-bg"
                 src={activeTrack.coverSrc}
                 alt=""
+                width={640}
+                height={640}
+                loading="lazy"
                 aria-hidden="true"
               />
               <div className="mx-player-scrim" aria-hidden="true" />
@@ -384,6 +387,9 @@ export function MixcloudPlayerSection() {
                     className="mx-player-cover"
                     src={activeTrack.coverSrc}
                     alt={`${activeTrack.headline} mix artwork`}
+                    width={54}
+                    height={54}
+                    loading="lazy"
                   />
 
                   <button
@@ -424,18 +430,24 @@ export function MixcloudPlayerSection() {
                 </div>
 
                 <div className="mx-player-bar-row">
-                  <input
-                    className="mx-scrubber"
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={progressPct}
-                    onChange={(e) => handleSeek(Number(e.target.value))}
-                    aria-label="Mix playback progress"
-                    style={{
-                      background: `linear-gradient(to right, #ffffff ${progressPct}%, rgba(255, 255, 255, 0.28) ${progressPct}%)`,
-                    }}
-                  />
+                  <div className="mx-scrubber-box">
+                    <div
+                      className="mx-scrubber-track"
+                      aria-hidden="true"
+                      style={{
+                        background: `linear-gradient(to right, #ffffff ${progressPct}%, rgba(255, 255, 255, 0.28) ${progressPct}%)`,
+                      }}
+                    />
+                    <input
+                      className="mx-scrubber"
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={progressPct}
+                      onChange={(e) => handleSeek(Number(e.target.value))}
+                      aria-label="Mix playback progress"
+                    />
+                  </div>
                   <span className="mx-timecode">
                     {formatTime(elapsedSec)} / {activeTrack.duration}
                   </span>
@@ -517,6 +529,8 @@ export function MixcloudPlayerSection() {
                           className="mx-row-thumb"
                           src={track.coverSrc}
                           alt=""
+                          width={42}
+                          height={42}
                           loading="lazy"
                         />
                         <svg
@@ -542,10 +556,10 @@ export function MixcloudPlayerSection() {
           </div>
         </div>
 
-        <footer className="mx-bottombar">
+        <div className="mx-bottombar">
           <span className="mx-bottom-label">LIVE</span>
           <span className="mx-bottom-meta">HONG KONG · 2026</span>
-        </footer>
+        </div>
       </div>
     </section>
   );

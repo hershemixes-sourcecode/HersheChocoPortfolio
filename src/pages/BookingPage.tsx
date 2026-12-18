@@ -223,6 +223,9 @@ export function BookingPage() {
 
   return (
     <main className="bk-main" id="top">
+      <a className="skip-link" href="#inquiry">
+        Skip to booking inquiry
+      </a>
       <header className="bk-topbar">
         <a className="bk-wordmark" href="/" aria-label="DJ PORTFOLIO Home">
           <img
@@ -258,11 +261,13 @@ export function BookingPage() {
           className="bk-top-img"
           src={HERO_STAGE_VIDEO}
           poster={HERO_STAGE_POSTER}
+          width={1280}
+          height={720}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           onEnded={(e) => {
             e.currentTarget.currentTime = 0;

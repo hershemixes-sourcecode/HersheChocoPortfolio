@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import './BrandHeroSection.css';
 import { SOCIAL_PROFILES } from '../data/socials';
 import { SocialIcon } from '../components/SocialIcons';
@@ -44,6 +45,19 @@ export function BrandHeroSection({
   modelSrc = '/images/hero-portrait-hershe.png',
   modelAlt = 'DJ Hershe Choco portrait',
 }: BrandHeroSectionProps) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileNavOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileNavOpen]);
+
   return (
     <section className="brand-hero" aria-label="DJ Portfolio Hero">
       <div className="oh-vignette" aria-hidden="true" />
@@ -74,11 +88,59 @@ export function BrandHeroSection({
             <span>DJ PORTFOLIO</span>
           </a>
 
-          <nav className="brand-nav" aria-label="Primary section navigation">
+          <div className="brand-mobile-controls">
+            <a className="brand-mobile-contact" href="/booking">
+              CONTACT
+            </a>
+            <button
+              type="button"
+              className="brand-menu-toggle"
+              aria-expanded={mobileNavOpen}
+              aria-controls="primary-hero-nav"
+              aria-label={
+                mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+            >
+              <span>{mobileNavOpen ? 'CLOSE' : 'MENU'}</span>
+              <svg
+                className="brand-menu-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                {mobileNavOpen ? (
+                  <>
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                  </>
+                ) : (
+                  <>
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                  </>
+                )}
+              </svg>
+            </button>
+          </div>
+
+          <nav
+            id="primary-hero-nav"
+            className={`brand-nav ${mobileNavOpen ? 'is-open' : ''}`}
+            aria-label="Primary section navigation"
+          >
             <ul className="brand-nav-list">
               {HERO_TABS.map((tab) => (
                 <li key={tab.href}>
-                  <a className="brand-nav-link" href={tab.href}>
+                  <a
+                    className="brand-nav-link"
+                    href={tab.href}
+                    onClick={() => setMobileNavOpen(false)}
+                  >
                     {tab.label}
                   </a>
                 </li>

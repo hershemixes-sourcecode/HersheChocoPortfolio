@@ -66,17 +66,11 @@ interface ProductVideographySectionProps {
   items?: VideoCardItem[];
 }
 
-const lazyVideoAttr = { loading: 'lazy' } as Record<string, string>;
-
 export function ProductVideographySection({
   items = LIVE_SET_ITEMS,
 }: ProductVideographySectionProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const [postersVisible, setPostersVisible] = useState<boolean>(() =>
-    typeof HTMLMediaElement !== 'undefined'
-      ? Object.hasOwn(HTMLMediaElement.prototype, 'loading')
-      : true,
-  );
+  const [postersVisible, setPostersVisible] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
@@ -178,7 +172,6 @@ export function ProductVideographySection({
                     width={698}
                     height={1024}
                     onEnded={() => setPlayingId(null)}
-                    {...lazyVideoAttr}
                   />
 
                   <span className="pv-play-overlay" aria-hidden="true">

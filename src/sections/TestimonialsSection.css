@@ -196,8 +196,9 @@
 @media (max-width: 1080px) {
   .ts-section {
     block-size: auto;
-    min-block-size: 100dvh;
-    padding-block: 3.5rem;
+    min-block-size: auto;
+    padding-block: 3rem;
+    padding-inline: clamp(1.15rem, 4vw, 2.5rem);
   }
 
   .ts-grid {
@@ -205,13 +206,29 @@
   }
 
   .ts-card {
-    min-block-size: 17rem;
+    min-block-size: 16rem;
   }
 }
 
 @media (max-width: 640px) {
   .ts-section {
-    padding-block: 3rem;
+    padding-block: 2.75rem;
+  }
+
+  .ts-inner {
+    gap: 1.65rem;
+  }
+
+  .ts-controls {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+
+  .ts-feedback-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-size: 0.8rem;
   }
 
   .ts-grid {
@@ -219,7 +236,13 @@
   }
 
   .ts-card {
-    min-block-size: 14rem;
+    min-block-size: auto;
+    padding: 1.35rem;
+    gap: 1.25rem;
+  }
+
+  .ts-role {
+    font-size: 0.75rem;
   }
 }
 

@@ -26,6 +26,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 @media (min-width: 901px) {
@@ -38,6 +39,28 @@ body {
   margin: 0;
   background-color: var(--bg-white);
   color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -120px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.15rem;
+  background-color: #111214;
+  color: #fffdf1;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 2px solid #fffdf1;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
 }
 
 img,
