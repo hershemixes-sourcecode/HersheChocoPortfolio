@@ -1,0 +1,487 @@
+.mx-section {
+  background-color: #0e0e0e;
+  color: #f4f4f6;
+  inline-size: 100%;
+  block-size: 100dvh;
+  min-block-size: 36rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(1rem, 2.5dvh, 2.25rem);
+  padding-inline: clamp(1.5rem, 4.5vw, 4.25rem);
+}
+
+.mx-hidden-engine {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  border: 0;
+  opacity: 0.001;
+  pointer-events: none;
+}
+
+.mx-inner {
+  inline-size: 100%;
+  max-inline-size: 86rem;
+  block-size: 100%;
+  max-block-size: 92dvh;
+  margin-inline: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: clamp(1rem, 3dvh, 2.5rem);
+}
+
+.mx-topbar,
+.mx-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mx-topbar {
+  padding-block-end: clamp(0.65rem, 1.5dvh, 1.1rem);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mx-bottombar {
+  padding-block-start: clamp(0.65rem, 1.5dvh, 1.1rem);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mx-top-label,
+.mx-bottom-label {
+  font-weight: 700;
+  color: #f4f4f6;
+}
+
+.mx-top-meta,
+.mx-bottom-meta {
+  color: rgba(244, 244, 246, 0.72);
+}
+
+/* Main 2-column stage */
+.mx-stage {
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  column-gap: clamp(2rem, 5vw, 5.5rem);
+  row-gap: 2rem;
+  align-items: center;
+}
+
+.mx-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.mx-genres {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  font-size: clamp(0.72rem, 0.68rem + 0.14vw, 0.84rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7ea8ff;
+  margin-block-end: clamp(0.5rem, 1.2dvh, 0.9rem);
+}
+
+.mx-headline {
+  margin: 0 0 clamp(1.1rem, 2.8dvh, 2.25rem);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 1.25rem + 2.85vw, 4.15rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Embedded visual Mixcloud dark bar */
+.mx-player-card {
+  position: relative;
+  inline-size: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 0.7rem;
+  background-color: #141418;
+  overflow: hidden;
+  padding: clamp(0.85rem, 1.6dvh, 1.15rem) clamp(0.95rem, 1.6vw, 1.25rem);
+  margin-block-end: clamp(0.85rem, 1.8dvh, 1.35rem);
+}
+
+.mx-player-bg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.mx-player-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 14, 0.88) 0%,
+    rgba(10, 10, 14, 0.56) 55%,
+    rgba(10, 10, 14, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.mx-player-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mx-player-top-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.85rem;
+}
+
+.mx-player-cover {
+  inline-size: 3.35rem;
+  block-size: 3.35rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.mx-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #08080a;
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mx-play-btn:hover {
+    transform: scale(1.06);
+  }
+}
+
+.mx-play-btn svg {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+}
+
+.mx-player-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(0.8rem, 0.74rem + 0.16vw, 0.92rem);
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mx-cloud-tag {
+  align-self: start;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mx-player-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.85rem;
+}
+
+.mx-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 3px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.mx-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.mx-scrubber::-moz-range-thumb {
+  inline-size: 9px;
+  block-size: 9px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.mx-timecode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Action links below player */
+.mx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mx-action-link {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  padding-block-end: 0.3rem;
+  border-block-end: 1.5px solid #ffffff;
+  transition: opacity 150ms ease;
+}
+
+.mx-action-link:hover {
+  opacity: 0.72;
+}
+
+.mx-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: rgba(244, 244, 246, 0.78);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.mx-copy-btn svg {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+}
+
+.mx-copy-btn:hover {
+  color: #ffffff;
+}
+
+/* Right track list + genre filter pills */
+.mx-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.mx-genre-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mx-genre-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: 0.3rem 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background-color: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 246, 0.78);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.mx-genre-btn:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.mx-genre-btn.is-active {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0e0e0e;
+}
+
+.mx-genre-btn:focus-visible {
+  outline: 2px solid #7ea8ff;
+  outline-offset: 2px;
+}
+
+.mx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.25rem 0 0;
+  max-block-size: clamp(18rem, 50dvh, 30rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+.mx-list-item {
+  border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mx-list-item:first-child {
+  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mx-row-btn {
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.85rem, 1.8dvh, 1.35rem) clamp(0.9rem, 1.5vw, 1.35rem);
+  border: 0;
+  background: transparent;
+  color: rgba(244, 244, 246, 0.86);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.mx-row-btn:hover {
+  background-color: rgba(24, 73, 255, 0.16);
+  color: #ffffff;
+}
+
+.mx-row-btn.is-active {
+  background-color: #1849ff;
+  color: #ffffff;
+}
+
+.mx-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.78rem;
+  min-inline-size: 0;
+}
+
+.mx-row-thumb {
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  border-radius: 0.35rem;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.mx-wave-icon {
+  inline-size: 1.05rem;
+  block-size: 0.9rem;
+  fill: currentColor;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.mx-row-btn.is-active .mx-wave-icon {
+  opacity: 1;
+}
+
+.mx-row-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(0.92rem, 0.84rem + 0.32vw, 1.2rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mx-row-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: rgba(244, 244, 246, 0.68);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.mx-row-btn.is-active .mx-row-time {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.mx-play-btn:focus-visible,
+.mx-scrubber:focus-visible,
+.mx-action-link:focus-visible,
+.mx-copy-btn:focus-visible,
+.mx-row-btn:focus-visible {
+  outline: 2px solid #7ea8ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .mx-section {
+    block-size: auto;
+    min-block-size: 100dvh;
+    padding-block: 3rem;
+  }
+
+  .mx-inner {
+    max-block-size: none;
+  }
+
+  .mx-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .mx-list {
+    max-block-size: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-play-btn,
+  .mx-action-link,
+  .mx-copy-btn,
+  .mx-row-btn {
+    transition: none;
+  }
+}

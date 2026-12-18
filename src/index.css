@@ -1,0 +1,241 @@
+:root {
+  --bg-white: #ffffff;
+  --wine-primary: #520910;
+  --ink-primary: #1c1c1c;
+  --ink-script: #232323;
+  --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Allison', cursive;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background-color: var(--bg-white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 901px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-white);
+  color: var(--ink-primary);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* Per-section scroll reveal choreography (GPU-only transform + opacity) */
+main[data-anim-ready='true'] > section:not(:first-child) :is(
+  .ab-heading,
+  .ab-block,
+  .ab-card,
+  .ab-footer-meta,
+  .work-heading,
+  .work-card,
+  .pv-heading,
+  .pv-divider-row,
+  .pv-card,
+  .yt-heading,
+  .yt-main-box,
+  .yt-side-box,
+  .mx-topbar,
+  .mx-left,
+  .mx-right,
+  .mx-bottombar,
+  .sv-heading,
+  .sv-quote,
+  .sv-item,
+  .ts-header,
+  .ts-card,
+  .faq-hero-lockup,
+  .faq-item,
+  .gal-header,
+  .gal-sidebar,
+  .gal-tile,
+  .cm-heading,
+  .cm-info,
+  .cm-form-wrap
+),
+main[data-anim-ready='true'] > footer :is(
+  .rf-top-grid,
+  .rf-mid-grid,
+  .rf-wordmark-wrap
+) {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 480ms var(--ease-out),
+    transform 520ms var(--ease-out);
+}
+
+/* Scroll reveal items are handled via .sv-heading and .sv-item above */
+
+main[data-anim-ready='true'] > section[data-visible='true'] :is(
+  .ab-heading,
+  .ab-block,
+  .ab-card,
+  .ab-footer-meta,
+  .work-heading,
+  .work-card,
+  .pv-heading,
+  .pv-divider-row,
+  .pv-card,
+  .yt-heading,
+  .yt-main-box,
+  .yt-side-box,
+  .mx-topbar,
+  .mx-left,
+  .mx-right,
+  .mx-bottombar,
+  .sv-heading,
+  .sv-quote,
+  .sv-item,
+  .ts-header,
+  .ts-card,
+  .faq-hero-lockup,
+  .faq-item,
+  .gal-header,
+  .gal-sidebar,
+  .gal-tile,
+  .cm-heading,
+  .cm-info,
+  .cm-form-wrap
+),
+main[data-anim-ready='true'] > footer[data-visible='true'] :is(
+  .rf-top-grid,
+  .rf-mid-grid,
+  .rf-wordmark-wrap
+) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Scroll reveal handles .sv-heading and .sv-item cleanly */
+
+/* Stagger rhythm across multi-item grids (45ms-55ms steps) */
+.ab-col--left .ab-block:first-child { transition-delay: 50ms; }
+.ab-card { transition-delay: 110ms; }
+.ab-col--left .ab-block:last-child { transition-delay: 170ms; }
+.ab-col--right .ab-block:nth-child(1) { transition-delay: 80ms; }
+.ab-col--right .ab-block:nth-child(2) { transition-delay: 135ms; }
+.ab-col--right .ab-block:nth-child(3) { transition-delay: 190ms; }
+.ab-col--right .ab-block:nth-child(4) { transition-delay: 245ms; }
+.ab-footer-meta { transition-delay: 280ms; }
+
+.work-card:nth-child(1),
+.pv-card:nth-child(1),
+.sv-item:nth-child(1),
+.faq-item:nth-child(1),
+.gal-tile:nth-child(1) { transition-delay: 50ms; }
+
+.work-card:nth-child(2),
+.pv-card:nth-child(2),
+.sv-item:nth-child(2),
+.faq-item:nth-child(2),
+.gal-tile:nth-child(2) { transition-delay: 105ms; }
+
+.work-card:nth-child(3),
+.pv-card:nth-child(3),
+.sv-item:nth-child(3),
+.faq-item:nth-child(3),
+.gal-tile:nth-child(3) { transition-delay: 160ms; }
+
+.work-card:nth-child(4),
+.pv-card:nth-child(4),
+.sv-item:nth-child(4),
+.gal-tile:nth-child(4) { transition-delay: 215ms; }
+
+.work-card:nth-child(5),
+.pv-card:nth-child(5),
+.sv-item:nth-child(5),
+.gal-tile:nth-child(5) { transition-delay: 270ms; }
+
+.work-card:nth-child(6),
+.sv-item:nth-child(6),
+.gal-tile:nth-child(6) { transition-delay: 325ms; }
+
+.gal-tile:nth-child(n + 7) { transition-delay: 360ms; }
+
+.mx-topbar { transition-delay: 20ms; }
+.mx-left { transition-delay: 70ms; }
+.mx-right { transition-delay: 130ms; }
+.mx-bottombar { transition-delay: 180ms; }
+
+.rf-top-grid { transition-delay: 40ms; }
+.rf-mid-grid { transition-delay: 110ms; }
+.rf-wordmark-wrap { transition-delay: 180ms; }
+
+.cm-info { transition-delay: 70ms; }
+.cm-form-wrap { transition-delay: 130ms; }
+
+.yt-main-box { transition-delay: 70ms; }
+.yt-side-box { transition-delay: 130ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  main[data-anim-ready='true'] > section:not(:first-child) :is(
+    .ab-heading,
+    .ab-block,
+    .ab-card,
+    .ab-footer-meta,
+    .work-heading,
+    .work-card,
+    .pv-heading,
+    .pv-divider-row,
+    .pv-card,
+    .yt-heading,
+    .yt-main-box,
+    .yt-side-box,
+    .mx-topbar,
+    .mx-left,
+    .mx-right,
+    .mx-bottombar,
+    .sv-heading,
+    .sv-item,
+    .faq-hero-lockup,
+    .faq-item,
+    .gal-header,
+    .gal-sidebar,
+    .gal-tile,
+    .cm-heading,
+    .cm-info,
+    .cm-form-wrap
+  ),
+  main[data-anim-ready='true'] > footer :is(
+    .rf-top-grid,
+    .rf-mid-grid,
+    .rf-wordmark-wrap
+  ) {
+    transform: none;
+    transition: opacity 200ms ease;
+    transition-delay: 0ms;
+  }
+
+  /* Reduced motion overrides above apply directly to .sv-heading and .sv-item */
+}

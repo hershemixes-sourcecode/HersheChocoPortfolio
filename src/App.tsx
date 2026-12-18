@@ -1,0 +1,170 @@
+import { useEffect, useRef, useState } from 'react';
+import { BrandHeroSection } from './sections/BrandHeroSection';
+import { AboutSection } from './sections/AboutSection';
+import { WorkIncludesSection } from './sections/WorkIncludesSection';
+import { ProductVideographySection } from './sections/ProductVideographySection';
+import { YoutubeVideosSection } from './sections/YoutubeVideosSection';
+import { MixcloudPlayerSection } from './sections/MixcloudPlayerSection';
+import { ServicesProcessSection } from './sections/ServicesProcessSection';
+import { TestimonialsSection } from './sections/TestimonialsSection';
+import { FaqSection } from './sections/FaqSection';
+import { GallerySection } from './sections/GallerySection';
+import { FooterSection } from './sections/FooterSection';
+import { BookingPage } from './pages/BookingPage';
+
+function normalizePathname(path: string): string {
+  const trimmed = path.replace(/\/+$/, '');
+  return trimmed === '' ? '/' : trimmed;
+}
+
+function scrollToCurrentHash() {
+  const hash = window.location.hash;
+  if (hash) {
+    window.requestAnimationFrame(() => {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+export function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    normalizePathname(window.location.pathname),
+  );
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  const isBookingRoute = pathname === '/booking';
+
+  useEffect(() => {
+    document.title = isBookingRoute
+      ? 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings'
+      : 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
+  }, [isBookingRoute]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(normalizePathname(window.location.pathname));
+      scrollToCurrentHash();
+    };
+
+    const handleInternalClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest('a');
+      if (!anchor) return;
+
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref) return;
+      if (
+        anchor.target === '_blank' ||
+        anchor.hasAttribute('download') ||
+        rawHref.startsWith('mailto:') ||
+        rawHref.startsWith('tel:')
+      ) {
+        return;
+      }
+
+      const url = new URL(anchor.href, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+
+      const targetPath = normalizePathname(url.pathname);
+      if (targetPath !== '/' && targetPath !== '/booking') return;
+
+      // Let native hash scrolling handle same-page hash navigation
+      if (targetPath === pathname && url.hash) {
+        return;
+      }
+
+      event.preventDefault();
+      window.history.pushState(null, '', url.pathname + url.search + url.hash);
+      setPathname(targetPath);
+      scrollToCurrentHash();
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    document.addEventListener('click', handleInternalClick);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      document.removeEventListener('click', handleInternalClick);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (isBookingRoute) return;
+
+    scrollToCurrentHash();
+
+    const root = mainRef.current;
+    if (!root) return;
+
+    const sections = Array.from(
+      root.querySelectorAll<HTMLElement>(':scope > section, :scope > footer'),
+    );
+
+    if (typeof IntersectionObserver === 'undefined') {
+      sections.forEach((el) => {
+        el.dataset.visible = 'true';
+      });
+      return;
+    }
+
+    root.dataset.animReady = 'true';
+
+    // Keep hero visible on mount so LCP paints immediately without delay.
+    if (sections[0]) {
+      sections[0].dataset.visible = 'true';
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.dataset.visible = 'true';
+            observer.unobserve(el);
+          }
+        }
+      },
+      { threshold: 0.06 },
+    );
+
+    sections.slice(1).forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [isBookingRoute]);
+
+  if (isBookingRoute) {
+    return <BookingPage />;
+  }
+
+  return (
+    <main ref={mainRef} id="top">
+      <BrandHeroSection />
+      <AboutSection />
+      <WorkIncludesSection />
+      <ProductVideographySection />
+      <YoutubeVideosSection />
+      <MixcloudPlayerSection />
+      <GallerySection />
+      <ServicesProcessSection />
+      <TestimonialsSection />
+      <FaqSection />
+      <FooterSection />
+    </main>
+  );
+}
+
+export default App;
