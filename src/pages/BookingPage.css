@@ -760,7 +760,7 @@ html.is-booking-page body {
 
   .bk-intro {
     width: auto;
-    margin: -0.5rem var(--bk-pad) 2.4rem;
+    margin: -0.5rem var(--bk-pad) 1.5rem;
   }
 
   .bk-intro h1 {
@@ -774,36 +774,41 @@ html.is-booking-page body {
   }
 
   .bk-intro p {
-    margin-top: 1.2rem;
+    margin-top: 0.85rem;
     font-size: 1rem;
   }
 
   .bk-promoter-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .bk-inset {
-    padding-top: 29px;
-    padding-bottom: 58px;
+    padding-top: 1.35rem;
+    padding-bottom: 1.85rem;
   }
 
   .bk-rule {
-    margin-bottom: 32px;
-    padding-top: 14px;
+    margin-bottom: 1.25rem;
+    padding-top: 12px;
+  }
+
+  .bk-promoter h2 {
+    margin-bottom: 0.85rem;
   }
 
   .bk-inputs {
-    gap: 1.2rem;
+    margin: 1.25rem 0;
+    gap: 0.95rem;
   }
 
   .bk-mail-copy {
-    margin-top: 0.9rem;
+    margin-top: 0.75rem;
   }
 
   .bk-main .rejouice-footer {
     min-block-size: auto;
-    padding-block-start: 2.75rem;
+    padding-block-start: 1.65rem;
   }
 }
 

@@ -480,12 +480,13 @@
   .mx-section {
     block-size: auto;
     min-block-size: auto;
-    padding-block: 2.75rem;
-    padding-inline: clamp(1.15rem, 4vw, 2rem);
+    padding-block: 1.35rem 1.25rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
   }
 
   .mx-inner {
     max-block-size: none;
+    row-gap: 1rem;
   }
 
   .mx-topbar,
@@ -497,11 +498,12 @@
 
   .mx-stage {
     grid-template-columns: 1fr;
+    row-gap: 1.15rem;
   }
 
   .mx-headline {
     font-size: clamp(1.85rem, 8.2vw, 2.75rem);
-    margin-block-end: 1.25rem;
+    margin-block-end: 0.85rem;
   }
 
   .mx-scrubber-box {

@@ -208,7 +208,7 @@
 
 @media (max-width: 768px) {
   .pv-section {
-    padding-block: 1.85rem;
+    padding-block: 1.25rem 1.75rem;
     padding-inline: 0.9rem;
   }
 

@@ -297,7 +297,7 @@
 @media (max-width: 900px) {
   .ab-section {
     padding-inline: 1rem;
-    padding-block: 2.5rem;
+    padding-block: 1.5rem;
   }
 
   .ab-section--main {
@@ -309,13 +309,21 @@
   }
 
   .ab-canvas {
-    padding: 1.5rem 0.75rem;
-    row-gap: 1.75rem;
+    padding: 0.9rem 0.6rem;
+    row-gap: 1.15rem;
+  }
+
+  .ab-section--main .ab-canvas {
+    padding-block-end: 0.85rem;
+  }
+
+  .ab-section--story .ab-canvas {
+    padding-block-start: 0.75rem;
   }
 
   .ab-crop {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
   }
 
   .ab-heading {
@@ -330,7 +338,11 @@
 
   .ab-columns {
     grid-template-columns: 1fr;
-    row-gap: 2rem;
+    row-gap: 1.25rem;
+  }
+
+  .ab-col {
+    gap: 1.25rem;
   }
 
   .ab-copy {

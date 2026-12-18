@@ -237,17 +237,22 @@
   .rejouice-footer {
     block-size: auto;
     min-block-size: auto;
-    padding-block: 2.75rem 1.75rem;
-    padding-inline: 1.15rem;
+    padding-block: 1.75rem 1.25rem;
+    padding-inline: 1rem;
+  }
+
+  .rf-inner {
+    row-gap: 1.25rem;
   }
 
   .rf-top-grid {
     grid-template-columns: 1fr 1fr;
-    row-gap: 2rem;
+    row-gap: 1.25rem;
   }
 
   .rf-intro {
     grid-column: 1 / -1;
+    gap: 1rem;
   }
 
   .rf-cta {

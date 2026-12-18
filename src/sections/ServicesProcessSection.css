@@ -146,14 +146,14 @@
   .sv-section {
     block-size: auto;
     min-block-size: auto;
-    padding-block: 2.75rem;
-    padding-inline: clamp(1.15rem, 4vw, 2rem);
+    padding-block: 1.25rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
     overflow: visible;
   }
 
   .sv-inner {
     grid-template-columns: 1fr;
-    row-gap: 1.5rem;
+    row-gap: 0.9rem;
   }
 
   .sv-heading {
@@ -165,7 +165,7 @@
 
   .sv-content-col {
     padding-block: 0;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .sv-quote {
@@ -176,8 +176,8 @@
 
   .sv-item {
     grid-template-columns: 1fr;
-    padding-block: 1.15rem;
-    row-gap: 0.65rem;
+    padding-block: 0.85rem;
+    row-gap: 0.45rem;
   }
 
   .sv-item-left {

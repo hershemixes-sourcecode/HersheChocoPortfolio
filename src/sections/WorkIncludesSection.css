@@ -151,11 +151,12 @@
   .work-section {
     block-size: auto;
     min-block-size: auto;
-    padding-block: 2.75rem;
+    padding-block: 1.65rem 1.05rem;
   }
 
   .work-inner {
-    padding-inline: clamp(1.15rem, 4vw, 2rem);
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    gap: 0.95rem;
   }
 
   .work-grid {
@@ -191,7 +192,7 @@
 
   .work-grid {
     grid-template-columns: 1fr;
-    row-gap: 1.65rem;
+    row-gap: 1.15rem;
   }
 
   .work-card-desc {
