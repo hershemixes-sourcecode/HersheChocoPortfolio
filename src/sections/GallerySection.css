@@ -149,10 +149,9 @@
   inline-size: clamp(8.5rem, 13vw, 12.75rem);
   block-size: auto;
   aspect-ratio: 1 / 1;
-  border-radius: 999px;
-  object-fit: cover;
-  mix-blend-mode: lighten;
-  opacity: 0.94;
+  object-fit: contain;
+  background: transparent;
+  opacity: 0.96;
 }
 
 /* 4-column editorial grid with uniform row heights and dense packing for wide tiles */

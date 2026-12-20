@@ -88,7 +88,7 @@ export function GallerySection({ items }: GallerySectionProps) {
             <div className="gal-logo-slot">
               <img
                 className="gal-logo-img"
-                src="/images/hershe-logo.png"
+                src="/images/hershe-logo-transparent.png"
                 alt="Hershe Choco emblem"
                 width={220}
                 height={220}
