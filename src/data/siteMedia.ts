@@ -207,7 +207,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       details:
         'R&B and Hip-Hop · Miami Bass & Jersey Club set blending soulful grooves, heavy bounce, and high-energy transitions.',
       videoSrc: '/videos/live-sonic-kitchen-vol2.mp4',
-      posterSrc: '/images/mix-sonic-kitchen.jpg',
+      posterSrc: '/images/live-sonic-kitchen-vol2-poster.jpg',
     },
   ],
   galleryItems: [
