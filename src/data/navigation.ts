@@ -3,6 +3,7 @@ export type SiteRoutePath =
   | '/music'
   | '/services'
   | '/gallery'
+  | '/faq'
   | '/booking'
   | '/shop';
 
@@ -18,7 +19,7 @@ export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
   { label: 'Music & Mixes', href: '/music', route: '/music' },
   { label: 'DJ Services', href: '/services', route: '/services' },
   { label: 'Gallery', href: '/gallery', route: '/gallery' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'FAQ', href: '/faq', route: '/faq' },
   { label: 'Contact', href: '/booking', route: '/booking' },
   { label: 'Shop', href: '/shop', route: '/shop' },
 ] as const;

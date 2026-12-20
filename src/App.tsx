@@ -1,19 +1,13 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrandHeroSection } from './sections/BrandHeroSection';
 import { AboutSection } from './sections/AboutSection';
-import { WorkIncludesSection } from './sections/WorkIncludesSection';
-import { ProductVideographySection } from './sections/ProductVideographySection';
-import { YoutubeVideosSection } from './sections/YoutubeVideosSection';
 import { MixcloudPlayerSection } from './sections/MixcloudPlayerSection';
-import { ServicesProcessSection } from './sections/ServicesProcessSection';
-import { TestimonialsSection } from './sections/TestimonialsSection';
-import { FaqSection } from './sections/FaqSection';
-import { GallerySection } from './sections/GallerySection';
 import { FooterSection } from './sections/FooterSection';
 import { BookingPage } from './pages/BookingPage';
 import { MusicMixesPage } from './pages/MusicMixesPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { FaqPage } from './pages/FaqPage';
 import { ShopPage } from './pages/ShopPage';
 
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
@@ -23,6 +17,7 @@ const KNOWN_PATHS = new Set([
   '/music',
   '/services',
   '/gallery',
+  '/faq',
   '/booking',
   '/shop',
   SECRET_ADMIN_PATH,
@@ -57,6 +52,7 @@ export function App() {
   const isMusicRoute = pathname === '/music';
   const isServicesRoute = pathname === '/services';
   const isGalleryRoute = pathname === '/gallery';
+  const isFaqRoute = pathname === '/faq';
   const isShopRoute = pathname === '/shop';
   const isAdminRoute = pathname === SECRET_ADMIN_PATH;
   const isSubpage =
@@ -64,6 +60,7 @@ export function App() {
     isMusicRoute ||
     isServicesRoute ||
     isGalleryRoute ||
+    isFaqRoute ||
     isShopRoute;
 
   useEffect(() => {
@@ -77,6 +74,8 @@ export function App() {
       document.title = 'DJ Services & Testimonials | Hershe Choco';
     } else if (isGalleryRoute) {
       document.title = 'Gallery | Hershe Choco — Moments From the Booth';
+    } else if (isFaqRoute) {
+      document.title = 'FAQ | Hershe Choco — Booking & Event Questions';
     } else if (isShopRoute) {
       document.title = 'Shop — Coming Soon | Hershe Choco';
     } else {
@@ -85,6 +84,7 @@ export function App() {
   }, [
     isAdminRoute,
     isBookingRoute,
+    isFaqRoute,
     isGalleryRoute,
     isMusicRoute,
     isServicesRoute,
@@ -218,6 +218,10 @@ export function App() {
     return <GalleryPage />;
   }
 
+  if (isFaqRoute) {
+    return <FaqPage />;
+  }
+
   if (isShopRoute) {
     return <ShopPage />;
   }
@@ -229,14 +233,7 @@ export function App() {
       </a>
       <BrandHeroSection />
       <AboutSection />
-      <WorkIncludesSection />
-      <ProductVideographySection />
-      <YoutubeVideosSection />
       <MixcloudPlayerSection />
-      <GallerySection />
-      <ServicesProcessSection />
-      <TestimonialsSection />
-      <FaqSection />
       <FooterSection />
     </main>
   );

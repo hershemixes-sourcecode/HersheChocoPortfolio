@@ -36,6 +36,12 @@
   }
 }
 
+.sp-main > .faq-section {
+  block-size: auto;
+  min-block-size: calc(100dvh - var(--sh-header, 76px));
+  padding-block: clamp(2.5rem, 5dvh, 4rem);
+}
+
 .sp-jump-link {
   display: inline-flex;
   align-items: center;
