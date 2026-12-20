@@ -39,7 +39,7 @@ const INITIAL_FORM: BookingFormState = {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const LIVE_VIDEO_YOUTUBE_ID = 'FMSy4EOaUGw';
+const LIVE_VIDEO_SRC = '/videos/booking-live-video.mp4';
 const HERO_STAGE_VIDEO = '/videos/contact-hero-hershe.mp4';
 const HERO_STAGE_POSTER = '/images/contact-hero-hershe.jpg';
 
@@ -62,9 +62,6 @@ function CopyIcon() {
 
 export function BookingPage() {
   const { media } = useSiteMedia();
-  const liveYoutubeId = media.booking.youtubeVideoId || LIVE_VIDEO_YOUTUBE_ID;
-  const liveVideoEmbed = `https://www.youtube.com/embed/${liveYoutubeId}?autoplay=1&rel=0`;
-  const liveVideoPoster = `https://i.ytimg.com/vi/${liveYoutubeId}/sddefault.jpg`;
   const heroStageVideo = media.booking.heroVideoSrc || HERO_STAGE_VIDEO;
   const heroStagePoster = media.booking.heroPosterSrc || HERO_STAGE_POSTER;
   const [form, setForm] = useState<BookingFormState>(INITIAL_FORM);
@@ -77,12 +74,12 @@ export function BookingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [isPlayingLive, setIsPlayingLive] = useState(false);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
   const messageRef = useRef<HTMLTextAreaElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const liveVideoRef = useRef<HTMLVideoElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -91,6 +88,11 @@ export function BookingPage() {
     if (heroVideo) {
       heroVideo.muted = true;
       heroVideo.play().catch(() => {});
+    }
+    const liveVideo = liveVideoRef.current;
+    if (liveVideo) {
+      liveVideo.muted = true;
+      liveVideo.play().catch(() => {});
     }
     return () => {
       document.documentElement.classList.remove('is-booking-page');
@@ -220,10 +222,6 @@ export function BookingPage() {
     window.setTimeout(() => {
       nameRef.current?.focus();
     }, 0);
-  };
-
-  const toggleLiveVideo = () => {
-    setIsPlayingLive((prev) => !prev);
   };
 
   const contactSocials = SOCIAL_PROFILES.filter((p) => p.id !== 'email');
@@ -539,36 +537,21 @@ export function BookingPage() {
             <h2>Live video</h2>
 
             <div className="bk-performance">
-              {isPlayingLive ? (
-                <iframe
-                  className="bk-performance-media"
-                  src={liveVideoEmbed}
-                  title="Hershe Choco Live DJ Set at Sonic Kitchen on YouTube"
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <img
-                  className="bk-performance-media bk-performance-img"
-                  src={liveVideoPoster}
-                  alt="Hershe Choco live DJ set at Sonic Kitchen on YouTube"
-                  width={640}
-                  height={480}
-                  loading="lazy"
-                />
-              )}
-
-              <button
-                type="button"
-                className={`bk-watch-btn ${isPlayingLive ? 'is-playing' : ''}`}
-                aria-pressed={isPlayingLive}
-                onClick={toggleLiveVideo}
-              >
-                {!isPlayingLive && (
-                  <span className="bk-play-icon" aria-hidden="true" />
-                )}
-                <span>{isPlayingLive ? 'Close video' : 'Watch live'}</span>
-              </button>
+              <video
+                ref={liveVideoRef}
+                className="bk-performance-media"
+                src={LIVE_VIDEO_SRC}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="Hershe Choco live DJ performance clip"
+                onEnded={(e) => {
+                  e.currentTarget.currentTime = 0;
+                  void e.currentTarget.play().catch(() => {});
+                }}
+              />
             </div>
 
             <div className="bk-detail-tools">
