@@ -85,7 +85,7 @@ export function BrandHeroSection({
 
           <div className="brand-mobile-controls">
             <a className="brand-mobile-contact" href="/booking">
-              CONTACT
+              BOOK
             </a>
             <button
               type="button"

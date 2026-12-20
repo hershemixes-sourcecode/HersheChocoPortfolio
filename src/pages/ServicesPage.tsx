@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { SiteHeader } from '../components/SiteHeader';
 import { ServicesProcessSection } from '../sections/ServicesProcessSection';
 import { TestimonialsSection } from '../sections/TestimonialsSection';
+import { FaqSection } from '../sections/FaqSection';
 import { FooterSection } from '../sections/FooterSection';
 import './Subpage.css';
 
@@ -22,6 +23,7 @@ export function ServicesPage() {
 
       <ServicesProcessSection />
       <TestimonialsSection />
+      <FaqSection />
       <FooterSection />
     </main>
   );

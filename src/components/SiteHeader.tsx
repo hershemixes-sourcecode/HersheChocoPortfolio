@@ -57,7 +57,7 @@ export function SiteHeader({ activePath }: SiteHeaderProps) {
           href={activePath === '/booking' ? '#inquiry' : '/booking'}
           aria-current={activePath === '/booking' ? 'page' : undefined}
         >
-          Contact
+          Book
         </a>
 
         <button
