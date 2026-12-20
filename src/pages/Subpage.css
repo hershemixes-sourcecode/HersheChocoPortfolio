@@ -13,6 +13,29 @@
   scroll-snap-stop: normal;
 }
 
+/* On the dedicated Gallery page, let all rows flow naturally with page scroll */
+.sp-main > .gal-section {
+  block-size: auto;
+  min-block-size: calc(100dvh - var(--sh-header, 76px));
+}
+
+.sp-main > .gal-section .gal-grid {
+  block-size: auto;
+  overflow-y: visible;
+  scrollbar-gutter: auto;
+  padding-inline-end: 0;
+}
+
+@media (min-width: 901px) {
+  .sp-main > .gal-section .gal-sidebar {
+    position: sticky;
+    top: calc(var(--sh-header, 76px) + 1.5rem);
+    align-self: start;
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+}
+
 .sp-jump-link {
   display: inline-flex;
   align-items: center;

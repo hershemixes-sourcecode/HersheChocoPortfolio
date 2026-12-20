@@ -1,4 +1,10 @@
-export type SiteRoutePath = '/' | '/music' | '/services' | '/booking' | '/shop';
+export type SiteRoutePath =
+  | '/'
+  | '/music'
+  | '/services'
+  | '/gallery'
+  | '/booking'
+  | '/shop';
 
 export interface SiteNavItem {
   label: string;
@@ -11,7 +17,7 @@ export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
   { label: 'About', href: '/#about' },
   { label: 'Music & Mixes', href: '/music', route: '/music' },
   { label: 'DJ Services', href: '/services', route: '/services' },
-  { label: 'Gallery', href: '/#gallery' },
+  { label: 'Gallery', href: '/gallery', route: '/gallery' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Contact', href: '/booking', route: '/booking' },
   { label: 'Shop', href: '/shop', route: '/shop' },

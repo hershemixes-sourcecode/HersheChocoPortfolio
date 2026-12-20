@@ -13,6 +13,7 @@ import { FooterSection } from './sections/FooterSection';
 import { BookingPage } from './pages/BookingPage';
 import { MusicMixesPage } from './pages/MusicMixesPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { ShopPage } from './pages/ShopPage';
 
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
@@ -21,6 +22,7 @@ const KNOWN_PATHS = new Set([
   '/',
   '/music',
   '/services',
+  '/gallery',
   '/booking',
   '/shop',
   SECRET_ADMIN_PATH,
@@ -54,10 +56,15 @@ export function App() {
   const isBookingRoute = pathname === '/booking';
   const isMusicRoute = pathname === '/music';
   const isServicesRoute = pathname === '/services';
+  const isGalleryRoute = pathname === '/gallery';
   const isShopRoute = pathname === '/shop';
   const isAdminRoute = pathname === SECRET_ADMIN_PATH;
   const isSubpage =
-    isBookingRoute || isMusicRoute || isServicesRoute || isShopRoute;
+    isBookingRoute ||
+    isMusicRoute ||
+    isServicesRoute ||
+    isGalleryRoute ||
+    isShopRoute;
 
   useEffect(() => {
     if (isAdminRoute) {
@@ -68,6 +75,8 @@ export function App() {
       document.title = 'Music & Mixes | Hershe Choco — Hong Kong Open Format DJ';
     } else if (isServicesRoute) {
       document.title = 'DJ Services & Testimonials | Hershe Choco';
+    } else if (isGalleryRoute) {
+      document.title = 'Gallery | Hershe Choco — Moments From the Booth';
     } else if (isShopRoute) {
       document.title = 'Shop — Coming Soon | Hershe Choco';
     } else {
@@ -76,6 +85,7 @@ export function App() {
   }, [
     isAdminRoute,
     isBookingRoute,
+    isGalleryRoute,
     isMusicRoute,
     isServicesRoute,
     isShopRoute,
@@ -202,6 +212,10 @@ export function App() {
 
   if (isServicesRoute) {
     return <ServicesPage />;
+  }
+
+  if (isGalleryRoute) {
+    return <GalleryPage />;
   }
 
   if (isShopRoute) {

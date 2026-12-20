@@ -155,25 +155,22 @@
   opacity: 0.94;
 }
 
-/* 4-column, 2-row portrait-friendly editorial grid (matches vertical DJ photos + 1 wide horizontal slot) */
+/* 4-column editorial grid with uniform row heights and dense packing for wide tiles */
 .gal-grid {
   min-block-size: 0;
   block-size: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.65rem, 1.4dvh, 1.15rem);
-}
-
-.gal-grid.is-filtered {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: none;
   grid-auto-rows: clamp(14rem, 36dvh, 22.5rem);
+  grid-auto-flow: dense;
   align-content: start;
+  gap: clamp(0.65rem, 1.4dvh, 1.15rem);
   overflow-y: auto;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
   padding-inline-end: 0.35rem;
+  color-scheme: dark;
 }
 
 .gal-tile {
