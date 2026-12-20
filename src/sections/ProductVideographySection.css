@@ -65,11 +65,11 @@
   white-space: nowrap;
 }
 
-/* 5 bigger phones lined up horizontally in one row */
+/* 6 phones lined up horizontally in one balanced row */
 .pv-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  column-gap: clamp(1.1rem, 2.2vw, 2.25rem);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: clamp(0.85rem, 1.6vw, 1.65rem);
   row-gap: 1.5rem;
 }
 
@@ -82,7 +82,9 @@
 
 .pv-phone {
   position: relative;
-  block-size: clamp(19rem, 51dvh, 27.5rem);
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: clamp(18rem, 49dvh, 26.5rem);
   aspect-ratio: 10 / 15.2;
   max-inline-size: 100%;
   padding: 0;

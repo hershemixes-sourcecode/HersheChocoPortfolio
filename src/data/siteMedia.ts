@@ -201,6 +201,14 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       posterSrc:
         'https://framerusercontent.com/images/nicVeQkMWy06Ztr9kLPBFxPn4.jpg?scale-down-to=1024',
     },
+    {
+      id: 'sonic-kitchen-vol-2',
+      clientName: 'Sonic Kitchen Vol. 2',
+      details:
+        'R&B and Hip-Hop · Miami Bass & Jersey Club set blending soulful grooves, heavy bounce, and high-energy transitions.',
+      videoSrc: '/videos/live-sonic-kitchen-vol2.mp4',
+      posterSrc: '/images/mix-sonic-kitchen.jpg',
+    },
   ],
   galleryItems: [
     {
