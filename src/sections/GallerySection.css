@@ -263,16 +263,7 @@
   }
 
   .gal-logo-slot {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    order: 3;
-    padding-block: 0;
-  }
-
-  .gal-logo-img {
-    inline-size: 4.5rem;
-    block-size: 4.5rem;
+    display: none;
   }
 
   .gal-filter-list {
