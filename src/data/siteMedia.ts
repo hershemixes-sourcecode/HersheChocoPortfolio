@@ -458,13 +458,12 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       id: 'miami-bass-jersey-club',
       genres: 'MIAMI BASS · JERSEY CLUB · HIP-HOP',
       filterGenres: ['HIP-HOP / BASS'],
-      headline: 'MIAMI BASS & JERSEY CLUB',
-      listTitle: 'Miami Bass & Jersey Club',
-      title: 'Miami Bass & Jersey Club Hiphop Hershe Edit',
+      headline: 'SONIC KITCHEN VOL. 2',
+      listTitle: 'Sonic Kitchen Vol. 2 · Miami Bass & Jersey Club',
+      title: 'Sonic Kitchen Vol. 2 — Miami Bass & Jersey Club (Hershe Edit)',
       duration: '1:01:18',
       durationSeconds: 3678,
-      coverSrc:
-        'https://framerusercontent.com/images/09Sufrh4VVjRmlexePmPoKnM8YU.jpg?scale-down-to=640',
+      coverSrc: '/images/mix-sonic-kitchen.jpg',
       mixcloudKey: '/hershemusic/miami-bass-jersey-club-hiphop-hershe-edit/',
       mixcloudUrl:
         'https://www.mixcloud.com/hershemusic/miami-bass-jersey-club-hiphop-hershe-edit/',
@@ -478,8 +477,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       title: 'Commercial House / Pop / K-pop / R&B (Hershe Edit)',
       duration: '1:15:32',
       durationSeconds: 4532,
-      coverSrc:
-        'https://framerusercontent.com/images/vQvbTeFQC3WRYCRwh6dYSQ5qFIA.jpg?scale-down-to=640',
+      coverSrc: '/images/mix-zinger.jpg',
       mixcloudKey: '/hershemusic/zinger-halloween-party-2026-open-format/',
       mixcloudUrl:
         'https://www.mixcloud.com/hershemusic/zinger-halloween-party-2026-open-format/',
@@ -493,8 +491,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       title: 'UKG Bassline / Jazz Deep House (Hershe Edit)',
       duration: '2:49:18',
       durationSeconds: 10158,
-      coverSrc:
-        'https://framerusercontent.com/images/Pi5sg1HZaZOoOSFEzwgQcJV7Zg.jpg?scale-down-to=640',
+      coverSrc: '/images/mix-gweilo.jpg',
       mixcloudKey:
         '/hershemusic/gweilo-beer-hong-kong-uk-garage-basslinehershe/',
       mixcloudUrl:
@@ -509,8 +506,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       title: 'Jazz Deep House (Hershe Edit)',
       duration: '56:37',
       durationSeconds: 3397,
-      coverSrc:
-        'https://framerusercontent.com/images/qCu4S4XnkIUvSoeo2L5qMyDJlM.jpg?scale-down-to=640',
+      coverSrc: '/images/mix-crushed-wine.jpg',
       mixcloudKey:
         '/hershemusic/crushed-wine-bar-hong-kong-mixtape-jazz-deep-househershe/',
       mixcloudUrl:
@@ -525,8 +521,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       title: 'Tech House (Hershe Edit)',
       duration: '1:01:58',
       durationSeconds: 3718,
-      coverSrc:
-        'https://framerusercontent.com/images/BanR1doNNi5c3UmlhJghVsezZ2w.jpg?scale-down-to=640',
+      coverSrc: '/images/mix-yume.jpg',
       mixcloudKey: '/hershemusic/yume-bar-hong-kong-set-tech-house-hershe-edit/',
       mixcloudUrl:
         'https://www.mixcloud.com/hershemusic/yume-bar-hong-kong-set-tech-house-hershe-edit/',
@@ -535,13 +530,12 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       id: 'sonic-kitchen-electro-house',
       genres: 'ELECTRO HOUSE · OPEN FORMAT',
       filterGenres: ['HOUSE', 'OPEN FORMAT'],
-      headline: 'SONIC KITCHEN #1',
-      listTitle: 'Sonic Kitchen #1 · Electro House',
+      headline: 'SONIC KITCHEN VOL. 1',
+      listTitle: 'Sonic Kitchen Vol. 1 · Electro House',
       title: 'Electro House / Open Format (Hershe Edit)',
       duration: '44:47',
       durationSeconds: 2687,
-      coverSrc:
-        'https://framerusercontent.com/images/TfNDdeQOgIwhe3rtLLY2aMr4.jpg?scale-down-to=640',
+      coverSrc: '/images/mix-sonic-kitchen.jpg',
       mixcloudKey:
         '/hershemusic/sonic-kitchen-1-electro-houseopenformat-hershe-edit/',
       mixcloudUrl:
