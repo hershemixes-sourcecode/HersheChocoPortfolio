@@ -2,19 +2,21 @@
   background-color: #0e0e0e;
   color: #fffdf1;
   inline-size: 100%;
-  block-size: 100dvh;
-  min-block-size: 34rem;
+  min-block-size: max(100dvh, 34rem);
+  block-size: auto;
+  overflow-x: clip;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   display: grid;
   padding-block-start: clamp(1.5rem, 3.8dvh, 2.75rem);
-  padding-block-end: clamp(1rem, 2.5dvh, 2rem);
-  padding-inline: clamp(1.25rem, 2vw, 2.25rem);
+  padding-block-end: clamp(0.35rem, 0.8dvh, 0.75rem);
+  padding-inline: 0;
 }
 
 .rf-inner {
   inline-size: 100%;
-  block-size: 100%;
+  min-block-size: 100%;
+  block-size: auto;
   display: grid;
   grid-template-rows: 1fr auto auto;
   row-gap: clamp(1.25rem, 3dvh, 2.5rem);
@@ -23,6 +25,7 @@
 /* Upper section: left tagline+button, right 2 columns of links */
 .rf-top-grid,
 .rf-mid-grid {
+  padding-inline: clamp(1.25rem, 2vw, 2.25rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 15vw) minmax(9.5rem, 12vw);
   column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
@@ -223,21 +226,42 @@
 .rf-wordmark-wrap {
   inline-size: 100%;
   padding-block-start: clamp(0.25rem, 1dvh, 0.75rem);
+  padding-inline: 0;
+  margin: 0;
 }
 
 .rf-wordmark {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: 33dvh;
+  max-block-size: none;
   color: #fffdf1;
+}
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .rf-inner {
+    row-gap: 1rem;
+  }
+
+  .rf-wave-row {
+    block-size: clamp(5rem, 16dvh, 9rem);
+  }
+
+  .rf-wave-row--reflect {
+    block-size: clamp(3rem, 9.5dvh, 5.5rem);
+  }
 }
 
 @media (max-width: 767px) {
   .rejouice-footer {
     block-size: auto;
     min-block-size: auto;
-    padding-block: 1.75rem 1.25rem;
+    padding-block: 1.75rem 0.35rem;
+    padding-inline: 0;
+  }
+
+  .rf-top-grid,
+  .rf-mid-grid {
     padding-inline: 1rem;
   }
 

@@ -104,14 +104,18 @@ main[data-anim-ready='true'] > section:not(:first-child) :is(
 ),
 main[data-anim-ready='true'] > footer :is(
   .rf-top-grid,
-  .rf-mid-grid,
-  .rf-wordmark-wrap
+  .rf-mid-grid
 ) {
   opacity: 0;
   transform: translateY(20px) scale(0.985);
   transition:
     opacity 480ms var(--ease-out),
     transform 520ms var(--ease-out);
+}
+
+main[data-anim-ready='true'] > footer .rf-wordmark-wrap {
+  opacity: 0;
+  transition: opacity 480ms var(--ease-out);
 }
 
 /* Scroll reveal items are handled via .sv-heading and .sv-item above */

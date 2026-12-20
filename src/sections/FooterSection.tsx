@@ -117,7 +117,7 @@ export function FooterSection() {
         <div className="rf-wordmark-wrap">
           <svg
             className="rf-wordmark"
-            viewBox="0 0 1094 162"
+            viewBox="0 2 1094 157"
             fill="none"
             role="img"
             aria-label="djhershe"

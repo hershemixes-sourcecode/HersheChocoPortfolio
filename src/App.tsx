@@ -4,6 +4,7 @@ import { AboutSection } from './sections/AboutSection';
 import { MixcloudPlayerSection } from './sections/MixcloudPlayerSection';
 import { FooterSection } from './sections/FooterSection';
 import { BookingPage } from './pages/BookingPage';
+import { AboutPage } from './pages/AboutPage';
 import { MusicMixesPage } from './pages/MusicMixesPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -14,6 +15,7 @@ const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
 const SECRET_ADMIN_PATH = '/studio-hershe-9x4k';
 const KNOWN_PATHS = new Set([
   '/',
+  '/about',
   '/music',
   '/services',
   '/gallery',
@@ -49,6 +51,7 @@ export function App() {
   const mainRef = useRef<HTMLElement | null>(null);
 
   const isBookingRoute = pathname === '/booking';
+  const isAboutRoute = pathname === '/about';
   const isMusicRoute = pathname === '/music';
   const isServicesRoute = pathname === '/services';
   const isGalleryRoute = pathname === '/gallery';
@@ -57,6 +60,7 @@ export function App() {
   const isAdminRoute = pathname === SECRET_ADMIN_PATH;
   const isSubpage =
     isBookingRoute ||
+    isAboutRoute ||
     isMusicRoute ||
     isServicesRoute ||
     isGalleryRoute ||
@@ -68,6 +72,8 @@ export function App() {
       document.title = 'Studio Vault | Hershe Choco Media Admin';
     } else if (isBookingRoute) {
       document.title = 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings';
+    } else if (isAboutRoute) {
+      document.title = 'About | Hershe Choco — Hong Kong Open Format DJ';
     } else if (isMusicRoute) {
       document.title = 'Music & Mixes | Hershe Choco — Hong Kong Open Format DJ';
     } else if (isServicesRoute) {
@@ -82,6 +88,7 @@ export function App() {
       document.title = 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
     }
   }, [
+    isAboutRoute,
     isAdminRoute,
     isBookingRoute,
     isFaqRoute,
@@ -204,6 +211,10 @@ export function App() {
 
   if (isBookingRoute) {
     return <BookingPage />;
+  }
+
+  if (isAboutRoute) {
+    return <AboutPage />;
   }
 
   if (isMusicRoute) {

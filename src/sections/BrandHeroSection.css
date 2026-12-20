@@ -1,12 +1,12 @@
 .brand-hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow-x: clip;
   background-color: #f3f3ef;
   color: #111214;
   inline-size: 100%;
-  block-size: 100dvh;
-  min-block-size: 38rem;
+  min-block-size: max(100dvh, 38rem);
+  block-size: auto;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   display: grid;
@@ -76,15 +76,16 @@
   position: relative;
   z-index: 4;
   inline-size: 100%;
-  block-size: 100%;
+  min-block-size: 100%;
+  block-size: auto;
   max-inline-size: 92rem;
   margin-inline: auto;
   padding-inline: clamp(2.25rem, 5.8vw, 5.5rem);
   padding-block-start: clamp(0.9rem, 2.2dvh, 1.65rem);
-  padding-block-end: clamp(0.9rem, 2.2dvh, 1.65rem);
+  padding-block-end: clamp(1.1rem, 2.4dvh, 1.85rem);
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
-  row-gap: clamp(0.35rem, 1.1dvh, 1rem);
+  row-gap: clamp(0.4rem, 1.1dvh, 1rem);
 }
 
 /* Top navigation bar */
@@ -579,6 +580,25 @@
 
 .brand-website:hover {
   color: #d82424;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .brand-hero {
+    min-block-size: 100dvh;
+  }
+
+  .brand-hero-inner {
+    padding-block: 0.65rem 1rem;
+    row-gap: 0.35rem;
+  }
+
+  .oh-subject-img {
+    max-block-size: clamp(17rem, 52dvh, 26rem);
+  }
+
+  .oh-display-word {
+    font-size: clamp(6rem, 17vw, 15.5rem);
+  }
 }
 
 @media (max-width: 900px) {

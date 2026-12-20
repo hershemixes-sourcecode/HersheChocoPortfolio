@@ -1,6 +1,7 @@
 .mx-section {
   background-color: #0e0e0e;
   color: #f4f4f6;
+  color-scheme: dark;
   inline-size: 100%;
   block-size: 100dvh;
   min-block-size: 36rem;
