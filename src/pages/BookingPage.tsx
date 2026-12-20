@@ -224,7 +224,7 @@ export function BookingPage() {
     }, 0);
   };
 
-  const contactSocials = SOCIAL_PROFILES.filter((p) => p.id !== 'email');
+  const contactSocials = SOCIAL_PROFILES;
 
   return (
     <main className="bk-main" id="top">
@@ -566,28 +566,6 @@ export function BookingPage() {
               >
                 Mixcloud · 1:01:18
               </a>
-            </div>
-
-            <div className="bk-detail-tools bk-mail-copy">
-              <div className="bk-mail-stack">
-                <a className="bk-mail-link" href="mailto:hershemixes@gmail.com">
-                  hershemixes@gmail.com
-                </a>
-                <a className="bk-phone-sub" href="tel:+85297664217">
-                  +852 9766 4217 · Hong Kong
-                </a>
-              </div>
-
-              <button
-                className="bk-copy-control"
-                type="button"
-                onClick={() => copyText('email', 'hershemixes@gmail.com')}
-              >
-                <CopyIcon />
-                <span aria-live="polite">
-                  {copiedKey === 'email' ? 'Copied email' : 'Copy email'}
-                </span>
-              </button>
             </div>
 
             <ul className="bk-socials" aria-label="Direct social channels">
