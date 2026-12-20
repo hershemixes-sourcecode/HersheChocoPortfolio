@@ -13,57 +13,6 @@
   scroll-snap-stop: normal;
 }
 
-.sp-hero {
-  background-color: #090a0c;
-  color: #f5f4ee;
-  padding-block: clamp(2.5rem, 5.5dvh, 4.25rem) clamp(2rem, 4.2dvh, 3.25rem);
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.sp-hero-inner {
-  max-inline-size: 86rem;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.85rem, 1.8vw, 1.35rem);
-}
-
-.sp-kicker {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(245, 244, 238, 0.7);
-}
-
-.sp-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.75rem, 7vw, 5.75rem);
-  line-height: 0.94;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.sp-lead {
-  margin: 0;
-  max-inline-size: 46rem;
-  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.12rem);
-  line-height: 1.55;
-  color: rgba(245, 244, 238, 0.8);
-}
-
-.sp-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.35rem;
-}
-
 .sp-jump-link {
   display: inline-flex;
   align-items: center;
@@ -182,14 +131,6 @@
 }
 
 @media (max-width: 768px) {
-  .sp-hero {
-    padding-block: 2rem 1.75rem;
-  }
-
-  .sp-jumps {
-    gap: 0.45rem;
-  }
-
   .sp-jump-link {
     padding: 0 0.95rem;
     font-size: 0.75rem;
