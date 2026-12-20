@@ -205,7 +205,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
       id: 'sonic-kitchen-vol-2',
       clientName: 'Sonic Kitchen Vol. 2',
       details:
-        'R&B and Hip-Hop · Miami Bass & Jersey Club set blending soulful grooves, heavy bounce, and high-energy transitions.',
+        'R&B and Hip-Hop · Miami Bass & Jersey Club set blending soulful grooves, heavy bounce, and smooth transitions.',
       videoSrc: '/videos/live-sonic-kitchen-vol2.mp4',
       posterSrc: '/images/live-sonic-kitchen-vol2-poster.jpg',
     },
