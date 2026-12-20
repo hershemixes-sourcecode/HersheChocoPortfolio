@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { SOCIAL_PROFILES } from '../data/socials';
+import { MOBILE_DOCK_ITEMS } from '../data/navigation';
 import { SocialIcon } from '../components/SocialIcons';
+import { SiteHeader } from '../components/SiteHeader';
 import { FooterSection } from '../sections/FooterSection';
 import { useSiteMedia } from '../context/useSiteMedia';
 import './BookingPage.css';
@@ -231,33 +233,7 @@ export function BookingPage() {
       <a className="skip-link" href="#inquiry">
         Skip to booking inquiry
       </a>
-      <header className="bk-topbar">
-        <a className="bk-wordmark" href="/" aria-label="DJ PORTFOLIO Home">
-          <img
-            className="bk-nav-mark"
-            src="/images/hershe-logo.png"
-            alt="Hershe Choco logo"
-            width={36}
-            height={36}
-          />
-          <span>DJ PORTFOLIO</span>
-        </a>
-
-        <nav className="bk-desktop-nav" aria-label="Primary section navigation">
-          <a href="/#about">About</a>
-          <a href="/#work">Work</a>
-          <a href="/#sets">Sets</a>
-          <a href="/#youtube">YouTube</a>
-          <a href="/#tracks">Tracks</a>
-          <a href="/#gallery">Gallery</a>
-          <a href="/#services">Services</a>
-          <a href="/#faq">FAQ</a>
-        </nav>
-
-        <a className="bk-nav-book" href="#inquiry" aria-current="page">
-          Contact
-        </a>
-      </header>
+      <SiteHeader activePath="/booking" />
 
       {/* Top Dark Hero */}
       <section className="bk-top" aria-labelledby="bk-hero-title">
@@ -299,7 +275,7 @@ export function BookingPage() {
             <a className="bk-btn bk-btn--primary" href="#inquiry">
               Booking inquiry
             </a>
-            <a className="bk-btn bk-btn--ghost" href="/#tracks">
+            <a className="bk-btn bk-btn--ghost" href="/music#tracks">
               Listen to mixes
             </a>
           </div>
@@ -596,7 +572,7 @@ export function BookingPage() {
             </div>
 
             <div className="bk-detail-tools">
-              <a className="bk-under" href="/#sets">
+              <a className="bk-under" href="/music#sets">
                 Watch live reels
               </a>
               <a
@@ -654,12 +630,15 @@ export function BookingPage() {
       <FooterSection />
 
       <nav className="bk-dock" aria-label="Mobile navigation">
-        <a href="/">Home</a>
-        <a href="/#tracks">Music</a>
-        <a href="/#sets">Live</a>
-        <a href="/booking" aria-current="page">
-          Booking
-        </a>
+        {MOBILE_DOCK_ITEMS.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            aria-current={item.route === '/booking' ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
       </nav>
     </main>
   );

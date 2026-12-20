@@ -1,0 +1,222 @@
+:root {
+  --sh-header: 76px;
+  --sh-pad: clamp(24px, 5.7vw, 120px);
+}
+
+html.is-subpage {
+  scroll-snap-type: none;
+  scroll-padding-top: var(--sh-header);
+  background-color: #090a0c;
+}
+
+html.is-subpage body {
+  background-color: #090a0c;
+  color: #f5f4ee;
+}
+
+.sh-topbar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 40;
+  height: var(--sh-header);
+  padding: 0 var(--sh-pad);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 2rem);
+  color: #ffffff;
+  background-color: rgba(8, 9, 11, 0.96);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-sans);
+}
+
+.sh-wordmark {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.sh-nav-mark {
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sh-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.45vw, 1.65rem);
+}
+
+.sh-desktop-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  border-block-end: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.sh-desktop-nav a:hover {
+  color: #ffffff;
+}
+
+.sh-desktop-nav a.is-current {
+  color: #ffffff;
+  border-block-end-color: #ffffff;
+}
+
+.sh-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.sh-nav-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25em;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.sh-nav-book:hover,
+.sh-nav-book.is-current {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #090a0c;
+}
+
+.sh-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sh-menu-icon {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.sh-mobile-drawer {
+  position: fixed;
+  top: var(--sh-header);
+  inset-inline: 0;
+  background-color: rgba(8, 9, 11, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.75rem var(--sh-pad) 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.sh-mobile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1rem;
+}
+
+.sh-mobile-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.sh-mobile-list a.is-current {
+  color: #a0b2ff;
+  border-bottom-color: rgba(160, 178, 255, 0.55);
+}
+
+.sh-topbar :is(a, button):focus-visible {
+  outline: 2px solid #93b4ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --sh-header: 64px;
+    --sh-pad: 5vw;
+  }
+
+  .sh-desktop-nav {
+    display: none;
+  }
+
+  .sh-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .sh-wordmark {
+    font-size: 0.88rem;
+  }
+
+  .sh-nav-mark {
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+  }
+
+  .sh-nav-book {
+    min-height: 44px;
+    padding: 0 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  .sh-menu-toggle {
+    padding: 0 0.75rem;
+  }
+}

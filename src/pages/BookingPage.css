@@ -677,11 +677,14 @@ html.is-booking-page body {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   :root {
     --bk-header: 64px;
     --bk-pad: 5vw;
   }
+}
+
+@media (max-width: 900px) {
 
   .bk-desktop-nav {
     display: none;

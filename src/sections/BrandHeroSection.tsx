@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import './BrandHeroSection.css';
 import { SOCIAL_PROFILES } from '../data/socials';
+import { SITE_NAV_ITEMS } from '../data/navigation';
 import { SocialIcon } from '../components/SocialIcons';
 import { useSiteMedia } from '../context/useSiteMedia';
 
@@ -9,17 +10,7 @@ interface BrandHeroSectionProps {
   modelAlt?: string;
 }
 
-const HERO_TABS = [
-  { label: 'ABOUT', href: '#about' },
-  { label: 'WORK', href: '#work' },
-  { label: 'SETS', href: '#sets' },
-  { label: 'YOUTUBE', href: '#youtube' },
-  { label: 'TRACKS', href: '#tracks' },
-  { label: 'GALLERY', href: '#gallery' },
-  { label: 'SERVICES', href: '#services' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'CONTACT', href: '/booking' },
-] as const;
+const HERO_TABS = SITE_NAV_ITEMS;
 
 const BARCODE_BARS = [
   4, 2, 1, 3, 1, 4, 2, 1, 2, 4, 1, 2, 3, 1, 1, 3, 2, 4, 1, 2, 2, 1, 4, 1, 3, 2,

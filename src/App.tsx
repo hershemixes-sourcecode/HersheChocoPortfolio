@@ -11,9 +11,20 @@ import { FaqSection } from './sections/FaqSection';
 import { GallerySection } from './sections/GallerySection';
 import { FooterSection } from './sections/FooterSection';
 import { BookingPage } from './pages/BookingPage';
+import { MusicMixesPage } from './pages/MusicMixesPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ShopPage } from './pages/ShopPage';
 
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
 const SECRET_ADMIN_PATH = '/studio-hershe-9x4k';
+const KNOWN_PATHS = new Set([
+  '/',
+  '/music',
+  '/services',
+  '/booking',
+  '/shop',
+  SECRET_ADMIN_PATH,
+]);
 
 function normalizePathname(path: string): string {
   const trimmed = path.replace(/\/+$/, '');
@@ -41,17 +52,34 @@ export function App() {
   const mainRef = useRef<HTMLElement | null>(null);
 
   const isBookingRoute = pathname === '/booking';
+  const isMusicRoute = pathname === '/music';
+  const isServicesRoute = pathname === '/services';
+  const isShopRoute = pathname === '/shop';
   const isAdminRoute = pathname === SECRET_ADMIN_PATH;
+  const isSubpage =
+    isBookingRoute || isMusicRoute || isServicesRoute || isShopRoute;
 
   useEffect(() => {
     if (isAdminRoute) {
       document.title = 'Studio Vault | Hershe Choco Media Admin';
+    } else if (isBookingRoute) {
+      document.title = 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings';
+    } else if (isMusicRoute) {
+      document.title = 'Music & Mixes | Hershe Choco — Hong Kong Open Format DJ';
+    } else if (isServicesRoute) {
+      document.title = 'DJ Services & Testimonials | Hershe Choco';
+    } else if (isShopRoute) {
+      document.title = 'Shop — Coming Soon | Hershe Choco';
     } else {
-      document.title = isBookingRoute
-        ? 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings'
-        : 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
+      document.title = 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
     }
-  }, [isAdminRoute, isBookingRoute]);
+  }, [
+    isAdminRoute,
+    isBookingRoute,
+    isMusicRoute,
+    isServicesRoute,
+    isShopRoute,
+  ]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -90,11 +118,7 @@ export function App() {
       if (url.origin !== window.location.origin) return;
 
       const targetPath = normalizePathname(url.pathname);
-      if (
-        targetPath !== '/' &&
-        targetPath !== '/booking' &&
-        targetPath !== SECRET_ADMIN_PATH
-      ) {
+      if (!KNOWN_PATHS.has(targetPath)) {
         return;
       }
 
@@ -118,7 +142,7 @@ export function App() {
   }, [pathname]);
 
   useEffect(() => {
-    if (isBookingRoute || isAdminRoute) return;
+    if (isSubpage || isAdminRoute) return;
 
     scrollToCurrentHash();
 
@@ -158,7 +182,7 @@ export function App() {
 
     sections.slice(1).forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [isAdminRoute, isBookingRoute]);
+  }, [isAdminRoute, isSubpage]);
 
   if (isAdminRoute) {
     return (
@@ -170,6 +194,18 @@ export function App() {
 
   if (isBookingRoute) {
     return <BookingPage />;
+  }
+
+  if (isMusicRoute) {
+    return <MusicMixesPage />;
+  }
+
+  if (isServicesRoute) {
+    return <ServicesPage />;
+  }
+
+  if (isShopRoute) {
+    return <ShopPage />;
   }
 
   return (

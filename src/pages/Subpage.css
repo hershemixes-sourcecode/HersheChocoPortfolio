@@ -1,0 +1,206 @@
+.sp-main {
+  min-height: 100dvh;
+  padding-top: var(--sh-header, 76px);
+  background-color: #090a0c;
+  color: #f5f4ee;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Override section-level scroll snap on dedicated subpages */
+.sp-main > section {
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
+}
+
+.sp-hero {
+  background-color: #090a0c;
+  color: #f5f4ee;
+  padding-block: clamp(2.5rem, 5.5dvh, 4.25rem) clamp(2rem, 4.2dvh, 3.25rem);
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sp-hero-inner {
+  max-inline-size: 86rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+}
+
+.sp-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 244, 238, 0.7);
+}
+
+.sp-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 7vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sp-lead {
+  margin: 0;
+  max-inline-size: 46rem;
+  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.12rem);
+  line-height: 1.55;
+  color: rgba(245, 244, 238, 0.8);
+}
+
+.sp-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.sp-jump-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #f5f4ee;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.sp-jump-link:hover {
+  background-color: #f5f4ee;
+  border-color: #f5f4ee;
+  color: #090a0c;
+}
+
+.sp-jump-link--primary {
+  background-color: #f5f4ee;
+  border-color: #f5f4ee;
+  color: #090a0c;
+}
+
+.sp-jump-link--primary:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Dedicated Shop Coming Soon hero */
+.sp-shop {
+  position: relative;
+  min-height: calc(100dvh - var(--sh-header, 76px));
+  display: grid;
+  place-items: center;
+  padding: clamp(3rem, 7dvh, 5rem) clamp(1.25rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(9, 10, 12, 0) 60%
+    ),
+    #090a0c;
+  text-align: center;
+}
+
+.sp-shop-card {
+  max-inline-size: 46rem;
+  width: 100%;
+  padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.5rem, 4.5vw, 3.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.sp-shop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f5f4ee;
+}
+
+.sp-shop-dot {
+  inline-size: 0.48rem;
+  block-size: 0.48rem;
+  border-radius: 999px;
+  background-color: #fbbf24;
+}
+
+.sp-shop-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 6.25rem);
+  line-height: 0.92;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sp-shop-sub {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.08rem);
+  line-height: 1.6;
+  color: rgba(245, 244, 238, 0.78);
+}
+
+.sp-shop-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.sp-main :is(a, button):focus-visible {
+  outline: 2px solid #93b4ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .sp-hero {
+    padding-block: 2rem 1.75rem;
+  }
+
+  .sp-jumps {
+    gap: 0.45rem;
+  }
+
+  .sp-jump-link {
+    padding: 0 0.95rem;
+    font-size: 0.75rem;
+  }
+
+  .sp-shop-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .sp-shop-actions .sp-jump-link {
+    width: 100%;
+  }
+}

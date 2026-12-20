@@ -1,20 +1,10 @@
 import type { CSSProperties } from 'react';
 import './FooterSection.css';
 import { SOCIAL_PROFILES } from '../data/socials';
+import { SITE_NAV_ITEMS } from '../data/navigation';
 import { SocialIcon } from '../components/SocialIcons';
 
-const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/#about' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Live Sets', href: '/#sets' },
-  { label: 'YouTube', href: '/#youtube' },
-  { label: 'Tracks', href: '/#tracks' },
-  { label: 'Gallery', href: '/#gallery' },
-  { label: 'DJ Services', href: '/#services' },
-  { label: 'FAQ', href: '/#faq' },
-  { label: 'Contact', href: '/booking' },
-] as const;
+const NAV_LINKS = SITE_NAV_ITEMS;
 
 const SOCIAL_LINKS = SOCIAL_PROFILES.filter((p) => p.id !== 'email');
 
