@@ -91,7 +91,7 @@
   font-size: clamp(0.72rem, 0.68rem + 0.14vw, 0.84rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #7ea8ff;
+  color: rgba(255, 253, 241, 0.68);
   margin-block-end: clamp(0.5rem, 1.2dvh, 0.9rem);
 }
 
@@ -369,7 +369,7 @@
 }
 
 .mx-genre-btn:focus-visible {
-  outline: 2px solid #7ea8ff;
+  outline: 2px solid #fffdf1;
   outline-offset: 2px;
 }
 
@@ -409,13 +409,18 @@
 }
 
 .mx-row-btn:hover {
-  background-color: rgba(24, 73, 255, 0.16);
-  color: #ffffff;
+  background-color: rgba(255, 253, 241, 0.08);
+  color: #fffdf1;
 }
 
 .mx-row-btn.is-active {
-  background-color: #1849ff;
-  color: #ffffff;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 253, 241, 0.18) 0%,
+    rgba(255, 253, 241, 0.07) 100%
+  );
+  box-shadow: inset 3px 0 0 #fffdf1;
+  color: #fffdf1;
 }
 
 .mx-row-left {
@@ -473,7 +478,7 @@
 .mx-action-link:focus-visible,
 .mx-copy-btn:focus-visible,
 .mx-row-btn:focus-visible {
-  outline: 2px solid #7ea8ff;
+  outline: 2px solid #fffdf1;
   outline-offset: 2px;
 }
 
