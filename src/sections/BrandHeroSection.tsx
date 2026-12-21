@@ -393,11 +393,11 @@ export function BrandHeroSection({
             </p>
             <a
               className="brand-website"
-              href="https://hershechoco.com/"
+              href="https://hersheofficial.com/"
               target="_blank"
               rel="noreferrer"
             >
-              HERSHECHOCO.COM
+              HERSHEOFFICIAL.COM
             </a>
           </div>
         </div>

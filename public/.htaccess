@@ -1,13 +1,31 @@
 DirectoryIndex index.html index.htm
 
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteBase /
 
-  # Serve existing files and folders directly
+  # Block direct web access to private PHP config, helpers, and data files
+  RewriteRule ^api/(config\.php|config\.example\.php|_common\.php|data(/.*)?)$ - [F,L]
+
+  # Map clean /api/* routes to Hostinger PHP handlers
+  RewriteRule ^api/(admin-auth|site-media|admin-upload|send-booking)/?$ api/$1.php [L,QSA]
+
+  # Serve existing files and directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Route all SPA paths to index.html
-  RewriteRule . index.html [L]
+  # Do NOT rewrite missing static assets or API paths to index.html
+  # (Prevents Hostinger CDN 422 Invalid source image & HTML responses on /api/*)
+  RewriteRule ^(images|videos|assets|uploads|api)/ - [R=404,L]
+
+  # Route all React SPA paths to index.html
+  RewriteRule . /index.html [L]
 </IfModule>

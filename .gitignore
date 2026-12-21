@@ -17,6 +17,8 @@ dist-ssr
 .vercel
 server/.local-media-config.json
 public/uploads/
+public/api/config.php
+public/api/data/*.json
 
 # Editor directories and files
 .vscode/*
