@@ -3,29 +3,33 @@ import { BrandHeroSection } from './sections/BrandHeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { MixcloudPlayerSection } from './sections/MixcloudPlayerSection';
 import { FooterSection } from './sections/FooterSection';
+import { BookingPage } from './pages/BookingPage';
+import { AboutPage } from './pages/AboutPage';
+import { MusicMixesPage } from './pages/MusicMixesPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { GalleryPage } from './pages/GalleryPage';
+import { FaqPage } from './pages/FaqPage';
+import { ShopPage } from './pages/ShopPage';
 
-const BookingPage = lazy(() =>
-  import('./pages/BookingPage').then((m) => ({ default: m.BookingPage })),
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
-);
-const MusicMixesPage = lazy(() =>
-  import('./pages/MusicMixesPage').then((m) => ({ default: m.MusicMixesPage })),
-);
-const ServicesPage = lazy(() =>
-  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
-);
-const GalleryPage = lazy(() =>
-  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })),
-);
-const FaqPage = lazy(() =>
-  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })),
-);
-const ShopPage = lazy(() =>
-  import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })),
-);
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
+const HERO_VIDEO_PREFETCH_URL = '/videos/contact-hero-hershe.mp4';
+let bookingVideoPrefetched = false;
+
+function prefetchBookingVideo() {
+  if (bookingVideoPrefetched || typeof document === 'undefined') return;
+  const conn = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  if (conn?.saveData || conn?.effectiveType === '2g') return;
+  bookingVideoPrefetched = true;
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.as = 'video';
+  link.href = HERO_VIDEO_PREFETCH_URL;
+  document.head.appendChild(link);
+}
 const SECRET_ADMIN_PATH = '/studio-hershe-9x4k';
 const KNOWN_PATHS = new Set([
   '/',
@@ -164,13 +168,38 @@ export function App() {
       scrollToCurrentHash();
     };
 
+    const handlePrefetchPointer = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="/booking"]');
+      if (anchor) prefetchBookingVideo();
+    };
+
     window.addEventListener('popstate', handlePopState);
     document.addEventListener('click', handleInternalClick);
+    document.addEventListener('pointerenter', handlePrefetchPointer, true);
+    document.addEventListener('pointerdown', handlePrefetchPointer, true);
     return () => {
       window.removeEventListener('popstate', handlePopState);
       document.removeEventListener('click', handleInternalClick);
+      document.removeEventListener('pointerenter', handlePrefetchPointer, true);
+      document.removeEventListener('pointerdown', handlePrefetchPointer, true);
     };
   }, [pathname]);
+
+  // Warm the Booking hero video during browser idle time so /booking opens instantaneously
+  useEffect(() => {
+    if (isAdminRoute || isBookingRoute) return;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(prefetchBookingVideo, { timeout: 2500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetchBookingVideo, 1800);
+    return () => window.clearTimeout(timer);
+  }, [isAdminRoute, isBookingRoute]);
 
   useEffect(() => {
     if (isSubpage || isAdminRoute) return;
@@ -224,59 +253,31 @@ export function App() {
   }
 
   if (isBookingRoute) {
-    return (
-      <Suspense fallback={null}>
-        <BookingPage />
-      </Suspense>
-    );
+    return <BookingPage />;
   }
 
   if (isAboutRoute) {
-    return (
-      <Suspense fallback={null}>
-        <AboutPage />
-      </Suspense>
-    );
+    return <AboutPage />;
   }
 
   if (isMusicRoute) {
-    return (
-      <Suspense fallback={null}>
-        <MusicMixesPage />
-      </Suspense>
-    );
+    return <MusicMixesPage />;
   }
 
   if (isServicesRoute) {
-    return (
-      <Suspense fallback={null}>
-        <ServicesPage />
-      </Suspense>
-    );
+    return <ServicesPage />;
   }
 
   if (isGalleryRoute) {
-    return (
-      <Suspense fallback={null}>
-        <GalleryPage />
-      </Suspense>
-    );
+    return <GalleryPage />;
   }
 
   if (isFaqRoute) {
-    return (
-      <Suspense fallback={null}>
-        <FaqPage />
-      </Suspense>
-    );
+    return <FaqPage />;
   }
 
   if (isShopRoute) {
-    return (
-      <Suspense fallback={null}>
-        <ShopPage />
-      </Suspense>
-    );
+    return <ShopPage />;
   }
 
   return (

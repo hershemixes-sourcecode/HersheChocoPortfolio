@@ -42,23 +42,25 @@ jobs:
 
       - name: Optimize videos for instant web streaming
         run: |
-          # Muted background booking videos (strip audio, ultra-lightweight H.264 faststart)
+          # Muted background booking videos (strip audio, ultra-lightweight H.264 faststart + frame-0 preview)
           if [ -f dist/videos/contact-hero-hershe.mp4 ]; then
             ffmpeg -y -i dist/videos/contact-hero-hershe.mp4 \
-              -vf "scale='min(1280,iw)':-2" -r 24 \
-              -c:v libx264 -preset fast -crf 28 -pix_fmt yuv420p \
+              -vf "scale='min(960,iw)':-2" -r 24 \
+              -c:v libx264 -preset fast -crf 28 -g 24 -bf 0 -pix_fmt yuv420p \
               -an -movflags +faststart \
               dist/videos/contact-hero-hershe.opt.mp4
             mv dist/videos/contact-hero-hershe.opt.mp4 dist/videos/contact-hero-hershe.mp4
+            ffmpeg -y -i dist/videos/contact-hero-hershe.mp4 -frames:v 1 -q:v 4 dist/videos/contact-hero-hershe-poster.jpg
           fi
 
           if [ -f dist/videos/booking-live-video.mp4 ]; then
             ffmpeg -y -i dist/videos/booking-live-video.mp4 \
-              -vf "scale='min(960,iw)':-2" -r 24 \
-              -c:v libx264 -preset fast -crf 28 -pix_fmt yuv420p \
+              -vf "scale='min(854,iw)':-2" -r 24 \
+              -c:v libx264 -preset fast -crf 28 -g 24 -bf 0 -pix_fmt yuv420p \
               -an -movflags +faststart \
               dist/videos/booking-live-video.opt.mp4
             mv dist/videos/booking-live-video.opt.mp4 dist/videos/booking-live-video.mp4
+            ffmpeg -y -i dist/videos/booking-live-video.mp4 -frames:v 1 -q:v 4 dist/videos/booking-live-video-poster.jpg
           fi
 
           # Audio-enabled live clips (preserve AAC audio, 720p H.264 faststart)

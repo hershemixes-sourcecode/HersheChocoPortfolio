@@ -71,15 +71,19 @@ video {
 }
 
 /* Skip off-screen layout/paint work on below-the-fold sections for 60fps scrolling */
-main > section:not(:first-child),
-.gal-tile {
+main > section:not(:first-child) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
 
+.gal-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
 /* Reduce GPU-heavy backdrop blur on mobile/tablet devices to prevent scroll lag */
 @media (max-width: 900px) {
-  .sh-header,
+  .sh-topbar,
   .bk-topbar,
   .bk-dock {
     -webkit-backdrop-filter: blur(8px);

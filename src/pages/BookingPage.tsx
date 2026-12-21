@@ -40,7 +40,9 @@ const INITIAL_FORM: BookingFormState = {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LIVE_VIDEO_SRC = '/videos/booking-live-video.mp4';
+const LIVE_VIDEO_FRAME = '/videos/booking-live-video-poster.jpg';
 const HERO_STAGE_VIDEO = '/videos/contact-hero-hershe.mp4';
+const HERO_VIDEO_FRAME = '/videos/contact-hero-hershe-poster.jpg';
 
 function CopyIcon() {
   return (
@@ -270,8 +272,11 @@ export function BookingPage() {
           ref={heroVideoRef}
           className="bk-top-img"
           src={heroStageVideo}
-          width={1280}
-          height={720}
+          poster={
+            heroStageVideo === HERO_STAGE_VIDEO ? HERO_VIDEO_FRAME : undefined
+          }
+          width={960}
+          height={540}
           autoPlay
           loop
           muted
@@ -578,6 +583,7 @@ export function BookingPage() {
                 ref={liveVideoRef}
                 className="bk-performance-media"
                 src={shouldLoadLiveVideo ? LIVE_VIDEO_SRC : undefined}
+                poster={LIVE_VIDEO_FRAME}
                 autoPlay
                 loop
                 muted
