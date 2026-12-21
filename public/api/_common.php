@@ -219,13 +219,27 @@ function is_rate_limited(string $bucketName, string $ip, int $windowSeconds, int
     }
 
     $ipKey = hash('sha256', $ip);
-    $timestamps = array_values(array_filter(
-        is_array($buckets[$ipKey] ?? null) ? $buckets[$ipKey] : [],
-        static fn($t): bool => is_int($t) && ($now - $t) < $windowSeconds
-    ));
+
+    // Prune expired buckets to prevent unbounded growth
+    foreach ($buckets as $k => $list) {
+        if (!is_array($list)) {
+            unset($buckets[$k]);
+            continue;
+        }
+        $fresh = array_values(array_filter(
+            $list,
+            static fn($t): bool => is_int($t) && ($now - $t) < $windowSeconds
+        ));
+        if (count($fresh) === 0) {
+            unset($buckets[$k]);
+        } else {
+            $buckets[$k] = $fresh;
+        }
+    }
+
+    $timestamps = $buckets[$ipKey] ?? [];
 
     if (count($timestamps) >= $maxAttempts) {
-        $buckets[$ipKey] = $timestamps;
         @file_put_contents($file, json_encode($buckets), LOCK_EX);
         return true;
     }

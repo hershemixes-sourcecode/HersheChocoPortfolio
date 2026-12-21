@@ -51,6 +51,10 @@ DirectoryIndex index.html index.htm
   RewriteRule ^\.env - [F,L]
   RewriteRule ^api/(config\.php|config\.example\.php|_common\.php|db\.php|setup-admin\.sql|data(/.*)?)$ - [F,L]
 
+  # Defense-in-depth: block script/HTML/SVG execution and temp files inside uploads/
+  RewriteRule ^uploads/\.(.*)$ - [F,L]
+  RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar|pl|py|cgi|sh|shtml|html?|svg|js)$ - [F,L,NC]
+
   # Map clean /api/* routes to Hostinger PHP handlers
   RewriteRule ^api/(admin-auth|site-media|admin-upload|send-booking)/?$ api/$1.php [L,QSA]
 
