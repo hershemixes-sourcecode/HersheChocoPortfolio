@@ -31,7 +31,14 @@ function load_portal_config(): array {
     };
 
     $cached = [
+        'DB_HOST'              => $get('DB_HOST', 'localhost'),
+        'DB_PORT'              => $get('DB_PORT', '3306'),
+        'DB_NAME'              => $get('DB_NAME'),
+        'DB_USER'              => $get('DB_USER'),
+        'DB_PASS'              => $get('DB_PASS'),
         'RESEND_API_KEY'       => $get('RESEND_API_KEY'),
+        'RESEND_FROM'          => $get('RESEND_FROM', 'DJ Hershe Booking <onboarding@resend.dev>'),
+        'BOOKING_TO'           => $get('BOOKING_TO', 'hershemixes@gmail.com'),
         'ADMIN_USER'           => strtolower($get('ADMIN_USER', 'hershe')),
         'ADMIN_PASS'           => $get('ADMIN_PASS'),
         'ADMIN_SESSION_SECRET' => $get('ADMIN_SESSION_SECRET'),
@@ -150,7 +157,7 @@ function set_session_cookie(string $value, int $maxAge): void {
 
 function get_authenticated_admin(): ?array {
     $cfg = load_portal_config();
-    if ($cfg['ADMIN_PASS'] === '' || $cfg['ADMIN_SESSION_SECRET'] === '') {
+    if ($cfg['ADMIN_SESSION_SECRET'] === '') {
         return null;
     }
     $rawToken = (string)($_COOKIE[SESSION_COOKIE_NAME] ?? '');

@@ -65,6 +65,8 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '
 
 $cfg = load_portal_config();
 $apiKey = $cfg['RESEND_API_KEY'];
+$sender = $cfg['RESEND_FROM'] !== '' ? $cfg['RESEND_FROM'] : BOOKING_SENDER;
+$recipient = $cfg['BOOKING_TO'] !== '' ? $cfg['BOOKING_TO'] : BOOKING_RECIPIENT;
 if ($apiKey === '' || $apiKey === 're_your_resend_api_key_here') {
     send_json(503, [
         'ok'    => false,
@@ -102,8 +104,8 @@ $html = '<div style="font-family:Helvetica,Arial,sans-serif;max-width:640px;marg
     . '</div></div>';
 
 $payload = json_encode([
-    'from'     => BOOKING_SENDER,
-    'to'       => [BOOKING_RECIPIENT],
+    'from'     => $sender,
+    'to'       => [$recipient],
     'reply_to' => $email,
     'subject'  => 'DJ Hershe Booking Inquiry — ' . $name . ($eventDate !== '' ? " ({$eventDate})" : ''),
     'html'     => $html,

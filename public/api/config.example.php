@@ -10,8 +10,22 @@ declare(strict_types=1);
  */
 
 return [
+    // Hostinger MySQL Database (hPanel -> Databases -> Management)
+    'DB_HOST'              => 'localhost',
+    'DB_PORT'              => '3306',
+    'DB_NAME'              => 'u805906529_your_db',
+    'DB_USER'              => 'u805906529_your_user',
+    'DB_PASS'              => 'your_mysql_password_here',
+
+    // Resend Email API (https://resend.com/api-keys)
     'RESEND_API_KEY'       => 're_your_resend_api_key_here',
-    'ADMIN_USER'           => 'hershe',
-    'ADMIN_PASS'           => 'your_strong_admin_password_here',
+    'RESEND_FROM'          => 'DJ Hershe Booking <onboarding@resend.dev>',
+    'BOOKING_TO'           => 'hershemixes@gmail.com',
+
+    // Admin session signing secret (64+ random hex chars)
     'ADMIN_SESSION_SECRET' => 'replace_with_a_long_random_64_hex_char_secret_string',
+
+    // Optional fallback only if MySQL is not configured yet
+    'ADMIN_USER'           => 'hershe',
+    'ADMIN_PASS'           => '',
 ];
