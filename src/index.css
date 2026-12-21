@@ -70,6 +70,23 @@ video {
   max-inline-size: 100%;
 }
 
+/* Skip off-screen layout/paint work on below-the-fold sections for 60fps scrolling */
+main > section:not(:first-child),
+.gal-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/* Reduce GPU-heavy backdrop blur on mobile/tablet devices to prevent scroll lag */
+@media (max-width: 900px) {
+  .sh-header,
+  .bk-topbar,
+  .bk-dock {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
 /* Per-section scroll reveal choreography (GPU-only transform + opacity) */
 main[data-anim-ready='true'] > section:not(:first-child) :is(
   .ab-heading,

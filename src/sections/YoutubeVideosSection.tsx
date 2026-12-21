@@ -91,7 +91,7 @@ export function YoutubeVideosSection({
                 loop
                 muted={!soundOn}
                 playsInline
-                preload={inView ? 'auto' : 'metadata'}
+                preload={inView ? 'auto' : 'none'}
                 aria-hidden="true"
                 onClick={() => setSoundOn((prev) => !prev)}
                 onEnded={(e) => {

@@ -72,7 +72,9 @@ export function BookingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [shouldLoadLiveVideo, setShouldLoadLiveVideo] = useState(false);
+  const [shouldLoadLiveVideo, setShouldLoadLiveVideo] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  );
 
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
@@ -105,9 +107,7 @@ export function BookingPage() {
   // so 100% of initial bandwidth goes to the hero video.
   useEffect(() => {
     const el = liveVideoWrapRef.current;
-    if (!el || shouldLoadLiveVideo) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setShouldLoadLiveVideo(true);
+    if (!el || shouldLoadLiveVideo || typeof IntersectionObserver === 'undefined') {
       return;
     }
     const observer = new IntersectionObserver(

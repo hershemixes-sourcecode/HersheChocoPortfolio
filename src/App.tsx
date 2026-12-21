@@ -3,14 +3,28 @@ import { BrandHeroSection } from './sections/BrandHeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { MixcloudPlayerSection } from './sections/MixcloudPlayerSection';
 import { FooterSection } from './sections/FooterSection';
-import { BookingPage } from './pages/BookingPage';
-import { AboutPage } from './pages/AboutPage';
-import { MusicMixesPage } from './pages/MusicMixesPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { FaqPage } from './pages/FaqPage';
-import { ShopPage } from './pages/ShopPage';
 
+const BookingPage = lazy(() =>
+  import('./pages/BookingPage').then((m) => ({ default: m.BookingPage })),
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const MusicMixesPage = lazy(() =>
+  import('./pages/MusicMixesPage').then((m) => ({ default: m.MusicMixesPage })),
+);
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })),
+);
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })),
+);
+const ShopPage = lazy(() =>
+  import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })),
+);
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
 const SECRET_ADMIN_PATH = '/studio-hershe-9x4k';
 const KNOWN_PATHS = new Set([
@@ -210,31 +224,59 @@ export function App() {
   }
 
   if (isBookingRoute) {
-    return <BookingPage />;
+    return (
+      <Suspense fallback={null}>
+        <BookingPage />
+      </Suspense>
+    );
   }
 
   if (isAboutRoute) {
-    return <AboutPage />;
+    return (
+      <Suspense fallback={null}>
+        <AboutPage />
+      </Suspense>
+    );
   }
 
   if (isMusicRoute) {
-    return <MusicMixesPage />;
+    return (
+      <Suspense fallback={null}>
+        <MusicMixesPage />
+      </Suspense>
+    );
   }
 
   if (isServicesRoute) {
-    return <ServicesPage />;
+    return (
+      <Suspense fallback={null}>
+        <ServicesPage />
+      </Suspense>
+    );
   }
 
   if (isGalleryRoute) {
-    return <GalleryPage />;
+    return (
+      <Suspense fallback={null}>
+        <GalleryPage />
+      </Suspense>
+    );
   }
 
   if (isFaqRoute) {
-    return <FaqPage />;
+    return (
+      <Suspense fallback={null}>
+        <FaqPage />
+      </Suspense>
+    );
   }
 
   if (isShopRoute) {
-    return <ShopPage />;
+    return (
+      <Suspense fallback={null}>
+        <ShopPage />
+      </Suspense>
+    );
   }
 
   return (

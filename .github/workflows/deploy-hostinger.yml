@@ -31,23 +31,48 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Install lftp and ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y lftp ffmpeg
+      - name: Install lftp, ffmpeg, jpegoptim, and pngquant
+        run: sudo apt-get update && sudo apt-get install -y lftp ffmpeg jpegoptim pngquant
 
-      - name: Optimize muted booking videos for fast web streaming
+      - name: Optimize images for fast loading across all devices
         run: |
-          for vid in dist/videos/contact-hero-hershe.mp4 dist/videos/booking-live-video.mp4; do
+          find dist/images -type f \( -iname '*.jpg' -o -iname '*.jpeg' \) -exec jpegoptim --max=82 --strip-all --all-progressive {} +
+          find dist/images -type f -iname '*.png' -exec sh -c 'for f; do pngquant --quality=75-90 --skip-if-larger --force --output "$f" "$f" || true; done' _ {} +
+          du -sh dist/images
+
+      - name: Optimize videos for instant web streaming
+        run: |
+          # Muted background booking videos (strip audio, ultra-lightweight H.264 faststart)
+          if [ -f dist/videos/contact-hero-hershe.mp4 ]; then
+            ffmpeg -y -i dist/videos/contact-hero-hershe.mp4 \
+              -vf "scale='min(1280,iw)':-2" -r 24 \
+              -c:v libx264 -preset fast -crf 28 -pix_fmt yuv420p \
+              -an -movflags +faststart \
+              dist/videos/contact-hero-hershe.opt.mp4
+            mv dist/videos/contact-hero-hershe.opt.mp4 dist/videos/contact-hero-hershe.mp4
+          fi
+
+          if [ -f dist/videos/booking-live-video.mp4 ]; then
+            ffmpeg -y -i dist/videos/booking-live-video.mp4 \
+              -vf "scale='min(960,iw)':-2" -r 24 \
+              -c:v libx264 -preset fast -crf 28 -pix_fmt yuv420p \
+              -an -movflags +faststart \
+              dist/videos/booking-live-video.opt.mp4
+            mv dist/videos/booking-live-video.opt.mp4 dist/videos/booking-live-video.mp4
+          fi
+
+          # Audio-enabled live clips (preserve AAC audio, 720p H.264 faststart)
+          for vid in dist/videos/live-hk-clip.mp4 dist/videos/live-sonic-kitchen-vol2.mp4; do
             if [ -f "$vid" ]; then
-              echo "Optimizing $vid ($(du -h "$vid" | cut -f1))..."
               ffmpeg -y -i "$vid" \
                 -vf "scale='min(1280,iw)':-2" \
-                -c:v libx264 -preset fast -crf 26 -pix_fmt yuv420p \
-                -an -movflags +faststart \
+                -c:v libx264 -preset fast -crf 27 -pix_fmt yuv420p \
+                -c:a aac -b:a 128k -movflags +faststart \
                 "${vid}.opt.mp4"
               mv "${vid}.opt.mp4" "$vid"
-              echo "Optimized $vid -> $(du -h "$vid" | cut -f1)"
             fi
           done
+          ls -lh dist/videos/
 
       - name: Deploy dist/ to Hostinger via SFTP
         env:

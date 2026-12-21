@@ -93,6 +93,7 @@ export function GallerySection({ items }: GallerySectionProps) {
                 width={220}
                 height={220}
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -116,6 +117,7 @@ export function GallerySection({ items }: GallerySectionProps) {
                   width={item.wide ? 1024 : 680}
                   height={item.wide ? 576 : 1024}
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
             ))}

@@ -3,6 +3,16 @@ DirectoryIndex index.html index.htm
 <IfModule mod_mime.c>
   AddType video/mp4 .mp4
   AddType video/webm .webm
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType application/javascript .js .mjs
+</IfModule>
+
+# Gzip compression for fast reloads across all devices
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript text/javascript
+  AddOutputFilterByType DEFLATE application/json application/xml image/svg+xml
 </IfModule>
 
 # Security & caching headers
@@ -11,8 +21,25 @@ DirectoryIndex index.html index.htm
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
 
-  <FilesMatch "\.(mp4|webm|jpg|jpeg|png|webp|avif|svg)$">
-    Header set Cache-Control "public, max-age=2592000"
+  # Never cache HTML shell so new deploys appear immediately
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Hashed Vite JS/CSS bundles: cache for 1 year (0ms reload from browser cache)
+  <FilesMatch "\.(js|mjs|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images & fonts: 30-day cache with stale-while-revalidate
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|svg|ico|woff|woff2)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+  </FilesMatch>
+
+  # Videos: explicit byte-range support + no-transform for CDN compatibility
+  <FilesMatch "\.(mp4|webm|mov)$">
+    Header set Accept-Ranges "bytes"
+    Header set Cache-Control "public, max-age=2592000, no-transform"
   </FilesMatch>
 </IfModule>
 
