@@ -95,6 +95,8 @@ jobs:
             --exclude-glob .env.local \
             --exclude-glob uploads/** \
             --exclude-glob uploads/ \
+            --exclude-glob shop/** \
+            --exclude-glob shop/ \
             --exclude-glob api/config.php \
             --exclude-glob api/data/** \
             --exclude-glob api/data/ \
