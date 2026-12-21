@@ -11,7 +11,8 @@ DirectoryIndex index.html index.htm
   RewriteEngine On
   RewriteBase /
 
-  # Block direct web access to private PHP config, helpers, and data files
+  # Block direct web access to private PHP config, helpers, data files, and .env files
+  RewriteRule ^\.env - [F,L]
   RewriteRule ^api/(config\.php|config\.example\.php|_common\.php|data(/.*)?)$ - [F,L]
 
   # Map clean /api/* routes to Hostinger PHP handlers
