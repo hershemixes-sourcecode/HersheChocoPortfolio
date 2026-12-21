@@ -31,22 +31,34 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Deploy dist/ to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
-          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          port: 21
-          protocol: ftp
-          local-dir: ./dist/
-          server-dir: ${{ vars.HOSTINGER_SERVER_DIR || './' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            uploads/**
-            api/config.php
-            api/data/**
-            .well-known/**
-            cgi-bin/**
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy dist/ to Hostinger via SFTP
+        env:
+          HOSTINGER_FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          HOSTINGER_FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          HOSTINGER_FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          HOSTINGER_SERVER_DIR: ${{ vars.HOSTINGER_SERVER_DIR || 'domains/hersheofficial.com/public_html/dist' }}
+        run: |
+          REMOTE_DIR="${HOSTINGER_SERVER_DIR#./}"
+          REMOTE_DIR="${REMOTE_DIR%/}"
+          lftp -u "$HOSTINGER_FTP_USERNAME","$HOSTINGER_FTP_PASSWORD" -p 65002 "sftp://$HOSTINGER_FTP_SERVER" <<EOF
+          set sftp:auto-confirm yes
+          set net:timeout 25
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          mirror --reverse --delete --verbose --parallel=4 \
+            --exclude-glob .git* \
+            --exclude-glob uploads/** \
+            --exclude-glob uploads/ \
+            --exclude-glob api/config.php \
+            --exclude-glob api/data/** \
+            --exclude-glob api/data/ \
+            --exclude-glob .well-known/** \
+            --exclude-glob .well-known/ \
+            --exclude-glob cgi-bin/** \
+            --exclude-glob cgi-bin/ \
+            ./dist "$REMOTE_DIR"
+          bye
+          EOF
