@@ -72,22 +72,18 @@ export function BookingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [shouldLoadLiveVideo, setShouldLoadLiveVideo] = useState(false);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
   const messageRef = useRef<HTMLTextAreaElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const liveVideoRef = useRef<HTMLVideoElement | null>(null);
+  const liveVideoWrapRef = useRef<HTMLDivElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.add('is-booking-page');
-    const liveVideo = liveVideoRef.current;
-    if (liveVideo) {
-      liveVideo.muted = true;
-      liveVideo.defaultMuted = true;
-      liveVideo.play().catch(() => {});
-    }
     return () => {
       document.documentElement.classList.remove('is-booking-page');
       if (copyTimerRef.current !== null) {
@@ -104,6 +100,38 @@ export function BookingPage() {
       heroVideo.play().catch(() => {});
     }
   }, [heroStageVideo]);
+
+  // Defer loading the below-the-fold live video until scrolled near it
+  // so 100% of initial bandwidth goes to the hero video.
+  useEffect(() => {
+    const el = liveVideoWrapRef.current;
+    if (!el || shouldLoadLiveVideo) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadLiveVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadLiveVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadLiveVideo]);
+
+  useEffect(() => {
+    if (!shouldLoadLiveVideo) return;
+    const liveVideo = liveVideoRef.current;
+    if (liveVideo) {
+      liveVideo.muted = true;
+      liveVideo.defaultMuted = true;
+      liveVideo.play().catch(() => {});
+    }
+  }, [shouldLoadLiveVideo]);
 
   const flashCopied = (key: string) => {
     setCopiedKey(key);
@@ -545,17 +573,24 @@ export function BookingPage() {
           <aside aria-label="Live performance preview and direct contact">
             <h2>Live video</h2>
 
-            <div className="bk-performance">
+            <div className="bk-performance" ref={liveVideoWrapRef}>
               <video
                 ref={liveVideoRef}
                 className="bk-performance-media"
-                src={LIVE_VIDEO_SRC}
+                src={shouldLoadLiveVideo ? LIVE_VIDEO_SRC : undefined}
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload={shouldLoadLiveVideo ? 'auto' : 'none'}
                 aria-label="Hershe Choco live DJ performance clip"
+                onCanPlay={(e) => {
+                  const v = e.currentTarget;
+                  v.muted = true;
+                  if (v.paused) {
+                    void v.play().catch(() => {});
+                  }
+                }}
                 onEnded={(e) => {
                   e.currentTarget.currentTime = 0;
                   void e.currentTarget.play().catch(() => {});

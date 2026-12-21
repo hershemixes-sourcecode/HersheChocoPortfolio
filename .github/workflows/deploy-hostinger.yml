@@ -31,8 +31,23 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Install lftp and ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y lftp ffmpeg
+
+      - name: Optimize muted booking videos for fast web streaming
+        run: |
+          for vid in dist/videos/contact-hero-hershe.mp4 dist/videos/booking-live-video.mp4; do
+            if [ -f "$vid" ]; then
+              echo "Optimizing $vid ($(du -h "$vid" | cut -f1))..."
+              ffmpeg -y -i "$vid" \
+                -vf "scale='min(1280,iw)':-2" \
+                -c:v libx264 -preset fast -crf 26 -pix_fmt yuv420p \
+                -an -movflags +faststart \
+                "${vid}.opt.mp4"
+              mv "${vid}.opt.mp4" "$vid"
+              echo "Optimized $vid -> $(du -h "$vid" | cut -f1)"
+            fi
+          done
 
       - name: Deploy dist/ to Hostinger via SFTP
         env:
