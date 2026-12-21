@@ -50,7 +50,7 @@ jobs:
               -an -movflags +faststart \
               dist/videos/contact-hero-hershe.opt.mp4
             mv dist/videos/contact-hero-hershe.opt.mp4 dist/videos/contact-hero-hershe.mp4
-            ffmpeg -y -i dist/videos/contact-hero-hershe.mp4 -frames:v 1 -q:v 4 dist/videos/contact-hero-hershe-poster.jpg
+            ffmpeg -y -ss 00:00:02 -i dist/videos/contact-hero-hershe.mp4 -frames:v 1 -q:v 4 dist/videos/contact-hero-hershe-poster.jpg
           fi
 
           if [ -f dist/videos/booking-live-video.mp4 ]; then
