@@ -90,7 +90,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
   },
   booking: {
     heroVideoSrc: '/videos/contact-hero-hershe.mp4',
-    heroPosterSrc: '/images/contact-hero-hershe.jpg',
+    heroPosterSrc: '',
     youtubeVideoId: 'FMSy4EOaUGw',
   },
   workItems: [

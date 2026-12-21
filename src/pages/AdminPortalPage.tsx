@@ -1771,7 +1771,7 @@ export default function AdminPortalPage() {
                     <>
                       <video
                         src={draft.booking.heroVideoSrc}
-                        poster={draft.booking.heroPosterSrc}
+                        poster={draft.booking.heroPosterSrc || undefined}
                         controls
                         autoPlay
                         playsInline
@@ -1787,11 +1787,21 @@ export default function AdminPortalPage() {
                     </>
                   ) : (
                     <>
-                      <img
-                        src={draft.booking.heroPosterSrc}
-                        alt="Booking page hero video poster"
-                        loading="lazy"
-                      />
+                      {draft.booking.heroPosterSrc ? (
+                        <img
+                          src={draft.booking.heroPosterSrc}
+                          alt="Booking page hero video poster"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <video
+                          src={draft.booking.heroVideoSrc}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          aria-label="Booking page hero video preview"
+                        />
+                      )}
                       <button
                         type="button"
                         className="adm-preview-btn"

@@ -115,7 +115,7 @@ function sanitizeConfig(raw: Record<string, unknown>): Record<string, unknown> {
         : '/videos/contact-hero-hershe.mp4',
       heroPosterSrc: isSafeUrl(bkIn.heroPosterSrc)
         ? bkIn.heroPosterSrc.trim()
-        : '/images/contact-hero-hershe.jpg',
+        : '',
       youtubeVideoId: cleanText(bkIn.youtubeVideoId, 'FMSy4EOaUGw', 40),
     },
     workItems: workIn

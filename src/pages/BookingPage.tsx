@@ -41,7 +41,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LIVE_VIDEO_SRC = '/videos/booking-live-video.mp4';
 const HERO_STAGE_VIDEO = '/videos/contact-hero-hershe.mp4';
-const HERO_STAGE_POSTER = '/images/contact-hero-hershe.jpg';
 
 function CopyIcon() {
   return (
@@ -63,7 +62,6 @@ function CopyIcon() {
 export function BookingPage() {
   const { media } = useSiteMedia();
   const heroStageVideo = media.booking.heroVideoSrc || HERO_STAGE_VIDEO;
-  const heroStagePoster = media.booking.heroPosterSrc || HERO_STAGE_POSTER;
   const [form, setForm] = useState<BookingFormState>(INITIAL_FORM);
   const [touched, setTouched] = useState<Record<keyof FieldErrors, boolean>>({
     name: false,
@@ -84,14 +82,10 @@ export function BookingPage() {
 
   useEffect(() => {
     document.documentElement.classList.add('is-booking-page');
-    const heroVideo = heroVideoRef.current;
-    if (heroVideo) {
-      heroVideo.muted = true;
-      heroVideo.play().catch(() => {});
-    }
     const liveVideo = liveVideoRef.current;
     if (liveVideo) {
       liveVideo.muted = true;
+      liveVideo.defaultMuted = true;
       liveVideo.play().catch(() => {});
     }
     return () => {
@@ -101,6 +95,15 @@ export function BookingPage() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    const heroVideo = heroVideoRef.current;
+    if (heroVideo) {
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.play().catch(() => {});
+    }
+  }, [heroStageVideo]);
 
   const flashCopied = (key: string) => {
     setCopiedKey(key);
@@ -239,15 +242,21 @@ export function BookingPage() {
           ref={heroVideoRef}
           className="bk-top-img"
           src={heroStageVideo}
-          poster={heroStagePoster}
           width={1280}
           height={720}
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
+          onCanPlay={(e) => {
+            const v = e.currentTarget;
+            v.muted = true;
+            if (v.paused) {
+              void v.play().catch(() => {});
+            }
+          }}
           onEnded={(e) => {
             e.currentTarget.currentTime = 0;
             void e.currentTarget.play().catch(() => {});
