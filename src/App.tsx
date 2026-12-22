@@ -12,7 +12,7 @@ import { FaqPage } from './pages/FaqPage';
 import { ShopPage } from './pages/ShopPage';
 
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
-const HERO_VIDEO_PREFETCH_URL = '/videos/contact-hero-hershe.mp4';
+const HERO_VIDEO_PREFETCH_URL = '/videos/contact-hero-hershe.mp4?v=3';
 let bookingVideoPrefetched = false;
 
 function prefetchBookingVideo() {

@@ -41,8 +41,8 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LIVE_VIDEO_SRC = '/videos/booking-live-video.mp4';
 const LIVE_VIDEO_FRAME = '/videos/booking-live-video-poster.jpg';
-const HERO_STAGE_VIDEO = '/videos/contact-hero-hershe.mp4';
-const HERO_VIDEO_FRAME = '/videos/contact-hero-hershe-poster.jpg?v=2';
+const HERO_STAGE_VIDEO = '/videos/contact-hero-hershe.mp4?v=3';
+const HERO_VIDEO_FRAME = '/videos/contact-hero-hershe-poster.jpg?v=3';
 
 function CopyIcon() {
   return (

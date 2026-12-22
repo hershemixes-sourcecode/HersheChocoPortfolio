@@ -89,7 +89,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaConfig = {
     liveVideoUrl: 'https://www.youtube.com/@hershemix',
   },
   booking: {
-    heroVideoSrc: '/videos/contact-hero-hershe.mp4',
+    heroVideoSrc: '/videos/contact-hero-hershe.mp4?v=3',
     heroPosterSrc: '',
     youtubeVideoId: 'FMSy4EOaUGw',
   },
