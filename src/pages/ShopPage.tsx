@@ -1,12 +1,9 @@
 import { useEffect } from 'react';
 import { SiteHeader } from '../components/SiteHeader';
 import { FooterSection } from '../sections/FooterSection';
-import { SOCIAL_PROFILES } from '../data/socials';
 import './Subpage.css';
 
-const INSTAGRAM_URL =
-  SOCIAL_PROFILES.find((p) => p.id === 'instagram')?.href ??
-  'https://www.instagram.com/hershe_choco';
+const INSTAGRAM_URL = 'https://www.instagram.com/tnf_hershechoco/';
 
 export function ShopPage() {
   useEffect(() => {
@@ -45,17 +42,20 @@ export function ShopPage() {
           <div className="sp-shop-actions">
             <a
               className="sp-jump-link sp-jump-link--primary"
+              href="https://shop.hersheofficial.com"
+            >
+              Visit Shop
+            </a>
+            <a
+              className="sp-jump-link"
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
             >
-              Follow @hershe_choco
+              Follow @tnf_hershechoco · 10% Off
             </a>
             <a className="sp-jump-link" href="/">
               Back to Home
-            </a>
-            <a className="sp-jump-link" href="/booking#inquiry">
-              Book Hershe
             </a>
           </div>
         </div>

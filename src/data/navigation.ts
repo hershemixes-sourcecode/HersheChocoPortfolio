@@ -21,7 +21,7 @@ export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
   { label: 'DJ Services', href: '/services', route: '/services' },
   { label: 'Gallery', href: '/gallery', route: '/gallery' },
   { label: 'Book', href: '/booking', route: '/booking' },
-  { label: 'Shop', href: '/shop', route: '/shop' },
+  { label: 'Shop', href: 'https://shop.hersheofficial.com' },
 ] as const;
 
 export const MOBILE_DOCK_ITEMS: readonly SiteNavItem[] = [

@@ -17,7 +17,7 @@ const LEFT_COL_FAQS: FaqItem[] = [
     id: 'based',
     question: 'WHERE ARE YOU BASED?',
     answer:
-      'Hong Kong. You can also reach me by call or WhatsApp on +852 9766 4217, on Telegram, or at hershemixes@gmail.com.',
+      'Hong Kong. You can also reach me on WhatsApp, on Telegram, or at hershemixes@gmail.com.',
   },
 ];
 
