@@ -76,6 +76,25 @@
   border-color: #ffffff;
 }
 
+/* Full-viewport Shop Coming Soon image only */
+.sp-shop-only {
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background-color: #fdd4e6;
+  overflow: hidden;
+}
+
+.sp-shop-only-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 /* Dedicated Shop Coming Soon hero */
 .sp-shop {
   position: relative;
