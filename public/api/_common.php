@@ -190,8 +190,12 @@ function read_json_body(int $maxBytes = 524288): array {
     if (strlen($raw) > $maxBytes) {
         send_json(413, ['ok' => false, 'error' => 'Request payload is too large.']);
     }
+    $trimmed = ltrim($raw);
+    if ($trimmed === '' || $trimmed[0] !== '{') {
+        send_json(400, ['ok' => false, 'error' => 'Invalid JSON payload.']);
+    }
     $decoded = json_decode($raw, true);
-    if (!is_array($decoded) || array_is_list($decoded)) {
+    if (!is_array($decoded)) {
         send_json(400, ['ok' => false, 'error' => 'Invalid JSON payload.']);
     }
     return $decoded;

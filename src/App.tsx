@@ -105,6 +105,27 @@ export function App() {
     } else {
       document.title = 'Hershe Choco | Open Format DJ Portfolio, Hong Kong';
     }
+
+    const canonicalHref = `https://hersheofficial.com${pathname === '/' ? '/' : pathname}`;
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl && !isAdminRoute) {
+      canonicalEl.href = canonicalHref;
+    }
+    const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlEl && !isAdminRoute) {
+      ogUrlEl.content = canonicalHref;
+    }
+    let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (isAdminRoute) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.name = 'robots';
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = 'noindex, nofollow';
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
   }, [
     isAboutRoute,
     isAdminRoute,
@@ -114,6 +135,7 @@ export function App() {
     isMusicRoute,
     isServicesRoute,
     isShopRoute,
+    pathname,
   ]);
 
   useEffect(() => {
