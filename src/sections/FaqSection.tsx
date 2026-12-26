@@ -72,7 +72,12 @@ function FaqCard({ item }: { item: FaqItem }) {
   );
 }
 
-export function FaqSection() {
+interface FaqSectionProps {
+  headingAs?: 'h1' | 'h2';
+}
+
+export function FaqSection({ headingAs = 'h2' }: FaqSectionProps) {
+  const HeadingTag = headingAs;
   return (
     <section id="faq" className="faq-section" aria-labelledby="faq-heading">
       <div className="faq-inner">
@@ -86,9 +91,9 @@ export function FaqSection() {
 
             <div className="faq-heading-block">
               <span className="faq-script">Question</span>
-              <h2 id="faq-heading" className="faq-subtitle">
+              <HeadingTag id="faq-heading" className="faq-subtitle">
                 Frequently Asked...
-              </h2>
+              </HeadingTag>
             </div>
           </div>
 

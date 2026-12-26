@@ -19,7 +19,7 @@ export function AboutPage() {
       </a>
       <SiteHeader activePath="/about" />
 
-      <AboutSection />
+      <AboutSection headingAs="h1" />
       <FooterSection />
     </main>
   );

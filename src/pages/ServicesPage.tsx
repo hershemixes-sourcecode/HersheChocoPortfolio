@@ -21,7 +21,7 @@ export function ServicesPage() {
       </a>
       <SiteHeader activePath="/services" />
 
-      <ServicesProcessSection />
+      <ServicesProcessSection headingAs="h1" />
       <TestimonialsSection />
       <FaqSection />
       <FooterSection />

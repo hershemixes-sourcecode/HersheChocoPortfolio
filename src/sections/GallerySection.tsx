@@ -28,9 +28,14 @@ const FEATURED_ALL_ORDER = [
 
 interface GallerySectionProps {
   items?: GalleryItem[];
+  headingAs?: 'h1' | 'h2';
 }
 
-export function GallerySection({ items }: GallerySectionProps) {
+export function GallerySection({
+  items,
+  headingAs = 'h2',
+}: GallerySectionProps) {
+  const HeadingTag = headingAs;
   const { media } = useSiteMedia();
   const resolvedItems = items ?? media.galleryItems;
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('ALL');
@@ -57,9 +62,9 @@ export function GallerySection({ items }: GallerySectionProps) {
     >
       <div className="gal-inner">
         <header className="gal-header">
-          <h2 id="gal-heading" className="gal-brand">
+          <HeadingTag id="gal-heading" className="gal-brand">
             GALLERY
-          </h2>
+          </HeadingTag>
           <p className="gal-subtitle">
             Moments From the Booth · Hong Kong ({resolvedItems.length} Photos)
           </p>

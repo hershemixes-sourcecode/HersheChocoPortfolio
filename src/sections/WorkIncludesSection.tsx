@@ -6,9 +6,14 @@ export type { WorkItem };
 
 interface WorkIncludesSectionProps {
   items?: WorkItem[];
+  headingAs?: 'h1' | 'h2';
 }
 
-export function WorkIncludesSection({ items }: WorkIncludesSectionProps) {
+export function WorkIncludesSection({
+  items,
+  headingAs = 'h2',
+}: WorkIncludesSectionProps) {
+  const HeadingTag = headingAs;
   const { media } = useSiteMedia();
   const resolvedItems = items ?? media.workItems;
 
@@ -20,9 +25,9 @@ export function WorkIncludesSection({ items }: WorkIncludesSectionProps) {
     >
       <div className="work-inner">
         <header className="work-header">
-          <h2 id="work-includes-heading" className="work-heading">
+          <HeadingTag id="work-includes-heading" className="work-heading">
             MY WORK INCLUDES
-          </h2>
+          </HeadingTag>
 
           <div className="work-divider-row">
             <span className="work-divider-line" aria-hidden="true" />

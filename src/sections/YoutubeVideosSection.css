@@ -257,8 +257,14 @@
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.yt-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .yt-nav-btns {
@@ -268,7 +274,7 @@
 }
 
 .yt-pause-btn:hover,
-.yt-nav-btn:hover {
+.yt-nav-btn:hover:not(:disabled) {
   border-color: #f5f3ea;
   background-color: rgba(245, 243, 234, 0.1);
 }

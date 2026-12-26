@@ -10,6 +10,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { FaqPage } from './pages/FaqPage';
 import { ShopPage } from './pages/ShopPage';
+import { SiteHeader } from './components/SiteHeader';
 
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
 const HERO_VIDEO_PREFETCH_URL = '/videos/contact-hero-hershe.mp4?v=3';
@@ -76,6 +77,7 @@ export function App() {
   const isFaqRoute = pathname === '/faq';
   const isShopRoute = pathname === '/shop';
   const isAdminRoute = pathname === SECRET_ADMIN_PATH;
+  const isNotFoundRoute = !KNOWN_PATHS.has(pathname);
   const isSubpage =
     isBookingRoute ||
     isAboutRoute ||
@@ -83,11 +85,14 @@ export function App() {
     isServicesRoute ||
     isGalleryRoute ||
     isFaqRoute ||
-    isShopRoute;
+    isShopRoute ||
+    isNotFoundRoute;
 
   useEffect(() => {
     if (isAdminRoute) {
       document.title = 'Studio Vault | Hershe Choco Media Admin';
+    } else if (isNotFoundRoute) {
+      document.title = 'Page Not Found | Hershe Choco';
     } else if (isBookingRoute) {
       document.title = 'Book Hershe Choco | Hong Kong · Open Format DJ Bookings';
     } else if (isAboutRoute) {
@@ -108,15 +113,15 @@ export function App() {
 
     const canonicalHref = `https://hersheofficial.com${pathname === '/' ? '/' : pathname}`;
     const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonicalEl && !isAdminRoute) {
+    if (canonicalEl && !isAdminRoute && !isNotFoundRoute) {
       canonicalEl.href = canonicalHref;
     }
     const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (ogUrlEl && !isAdminRoute) {
+    if (ogUrlEl && !isAdminRoute && !isNotFoundRoute) {
       ogUrlEl.content = canonicalHref;
     }
     let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (isAdminRoute) {
+    if (isAdminRoute || isNotFoundRoute) {
       if (!robotsMeta) {
         robotsMeta = document.createElement('meta');
         robotsMeta.name = 'robots';
@@ -133,6 +138,7 @@ export function App() {
     isFaqRoute,
     isGalleryRoute,
     isMusicRoute,
+    isNotFoundRoute,
     isServicesRoute,
     isShopRoute,
     pathname,
@@ -300,6 +306,43 @@ export function App() {
 
   if (isShopRoute) {
     return <ShopPage />;
+  }
+
+  if (isNotFoundRoute) {
+    return (
+      <main className="sp-main" id="top">
+        <a className="skip-link" href="#not-found">
+          Skip to content
+        </a>
+        <SiteHeader activePath="/" />
+        <section
+          id="not-found"
+          className="sp-shop"
+          aria-labelledby="not-found-title"
+        >
+          <div className="sp-shop-card">
+            <span className="sp-shop-badge">404</span>
+            <h1 className="sp-shop-title" id="not-found-title">
+              Page Not
+              <br />
+              Found
+            </h1>
+            <p className="sp-shop-sub">
+              The page you requested does not exist on hersheofficial.com.
+            </p>
+            <div className="sp-shop-actions">
+              <a className="sp-jump-link sp-jump-link--primary" href="/">
+                Back to Home
+              </a>
+              <a className="sp-jump-link" href="/booking#inquiry">
+                Book Hershe
+              </a>
+            </div>
+          </div>
+        </section>
+        <FooterSection />
+      </main>
+    );
   }
 
   return (

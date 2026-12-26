@@ -19,7 +19,7 @@ export function GalleryPage() {
       </a>
       <SiteHeader activePath="/gallery" />
 
-      <GallerySection />
+      <GallerySection headingAs="h1" />
       <FooterSection />
     </main>
   );

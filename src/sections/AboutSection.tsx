@@ -6,6 +6,7 @@ interface AboutSectionProps {
   portraitAlt?: string;
   boothSrc?: string;
   boothAlt?: string;
+  headingAs?: 'h1' | 'h2';
 }
 
 export function AboutSection({
@@ -13,7 +14,9 @@ export function AboutSection({
   portraitAlt,
   boothSrc,
   boothAlt,
+  headingAs = 'h2',
 }: AboutSectionProps) {
+  const HeadingTag = headingAs;
   const { media } = useSiteMedia();
   const resolvedPortraitSrc = portraitSrc ?? media.about.portraitSrc;
   const resolvedPortraitAlt = portraitAlt ?? media.about.portraitAlt;
@@ -31,9 +34,9 @@ export function AboutSection({
           <span className="ab-crop ab-crop--tl" aria-hidden="true" />
           <span className="ab-crop ab-crop--tr" aria-hidden="true" />
 
-          <h2 id="about-heading" className="ab-heading">
+          <HeadingTag id="about-heading" className="ab-heading">
             ABOUT ME
-          </h2>
+          </HeadingTag>
 
           <div className="ab-columns">
             <div className="ab-col ab-col--left">

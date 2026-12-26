@@ -31,8 +31,14 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Install lftp, ffmpeg, jpegoptim, and pngquant
-        run: sudo apt-get update && sudo apt-get install -y lftp ffmpeg jpegoptim pngquant
+      - name: Install lftp, ffmpeg, jpegoptim, pngquant, and php-cli
+        run: sudo apt-get update && sudo apt-get install -y lftp ffmpeg jpegoptim pngquant php-cli
+
+      - name: Lint PHP API syntax
+        run: |
+          for f in public/api/*.php; do
+            php -l "$f"
+          done
 
       - name: Optimize images for fast loading across all devices
         run: |
@@ -87,10 +93,10 @@ jobs:
           REMOTE_DIR="${REMOTE_DIR%/}"
           lftp -u "$HOSTINGER_FTP_USERNAME","$HOSTINGER_FTP_PASSWORD" -p 65002 "sftp://$HOSTINGER_FTP_SERVER" <<EOF
           set sftp:auto-confirm yes
-          set net:timeout 25
-          set net:max-retries 3
+          set net:timeout 30
+          set net:max-retries 2
           set net:reconnect-interval-base 5
-          mirror --reverse --delete --verbose --parallel=4 \
+          mirror --reverse --delete --verbose --parallel=1 \
             --exclude-glob .git* \
             --exclude-glob .env.local \
             --exclude-glob uploads/** \

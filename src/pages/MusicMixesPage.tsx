@@ -22,7 +22,7 @@ export function MusicMixesPage() {
       </a>
       <SiteHeader activePath="/music" />
 
-      <WorkIncludesSection />
+      <WorkIncludesSection headingAs="h1" />
       <ProductVideographySection />
       <YoutubeVideosSection />
       <MixcloudPlayerSection />

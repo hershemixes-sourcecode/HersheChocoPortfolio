@@ -45,7 +45,14 @@ const DJ_SERVICES: DjServiceItem[] = [
   },
 ];
 
-export function ServicesProcessSection() {
+interface ServicesProcessSectionProps {
+  headingAs?: 'h1' | 'h2';
+}
+
+export function ServicesProcessSection({
+  headingAs = 'h2',
+}: ServicesProcessSectionProps) {
+  const HeadingTag = headingAs;
   return (
     <section
       id="services"
@@ -54,9 +61,9 @@ export function ServicesProcessSection() {
     >
       <div className="sv-inner">
         <div className="sv-title-col">
-          <h2 id="sv-heading" className="sv-heading">
+          <HeadingTag id="sv-heading" className="sv-heading">
             SERVICES
-          </h2>
+          </HeadingTag>
         </div>
 
         <div className="sv-content-col">

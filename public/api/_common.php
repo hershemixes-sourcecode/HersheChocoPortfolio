@@ -66,14 +66,20 @@ function is_https_request(): bool {
 }
 
 function get_client_ip(): string {
+    $remote = trim((string)($_SERVER['REMOTE_ADDR'] ?? ''));
+    if ($remote !== '' && filter_var($remote, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+        return $remote;
+    }
     if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $parts = explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']);
-        $first = trim($parts[0] ?? '');
-        if ($first !== '') {
-            return $first;
+        $parts = array_reverse(explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']));
+        foreach ($parts as $rawPart) {
+            $candidate = trim($rawPart);
+            if ($candidate !== '' && filter_var($candidate, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+                return $candidate;
+            }
         }
     }
-    return (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    return $remote !== '' ? $remote : 'unknown';
 }
 
 function is_origin_allowed(): bool {

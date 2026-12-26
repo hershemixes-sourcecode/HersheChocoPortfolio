@@ -11,13 +11,17 @@ interface YoutubeVideosSectionProps {
 export function YoutubeVideosSection({
   liveVideoUrl,
   filmVideoUrl,
-  totalFilms = 3,
+  totalFilms = 1,
 }: YoutubeVideosSectionProps) {
   const { media } = useSiteMedia();
   const resolvedClipVideo = media.youtube.clipVideoSrc;
   const resolvedPoster = media.youtube.posterSrc;
   const resolvedLiveVideoUrl = liveVideoUrl ?? media.youtube.liveVideoUrl;
-  const [activeSlot, setActiveSlot] = useState<'live' | 'film' | null>(null);
+  const resolvedFilmVideoUrl =
+    filmVideoUrl ??
+    (media.booking.youtubeVideoId
+      ? `https://www.youtube.com/watch?v=${encodeURIComponent(media.booking.youtubeVideoId)}`
+      : resolvedLiveVideoUrl);
   const [soundOn, setSoundOn] = useState(false);
   const [inView, setInView] = useState(false);
   const [filmIndex, setFilmIndex] = useState(0);
@@ -103,40 +107,22 @@ export function YoutubeVideosSection({
             </div>
 
             <div className="yt-main-controls">
-              {resolvedLiveVideoUrl ? (
-                <a
-                  className="yt-watch-live-btn"
-                  href={resolvedLiveVideoUrl}
-                  target="_blank"
-                  rel="noreferrer"
+              <a
+                className="yt-watch-live-btn"
+                href={resolvedLiveVideoUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg
+                  className="yt-btn-logo"
+                  viewBox="0 0 28 20"
+                  aria-hidden="true"
                 >
-                  <svg
-                    className="yt-btn-logo"
-                    viewBox="0 0 28 20"
-                    aria-hidden="true"
-                  >
-                    <rect width="28" height="20" rx="5.5" fill="#FF0033" />
-                    <path d="M11.4 6.2 18.4 10l-7 3.8V6.2Z" fill="#FFFFFF" />
-                  </svg>
-                  <span>FOLLOW AND WATCH</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className="yt-watch-live-btn"
-                  aria-pressed={activeSlot === 'live'}
-                  onClick={() =>
-                    setActiveSlot((prev) => (prev === 'live' ? null : 'live'))
-                  }
-                >
-                  <span className="yt-btn-tri" aria-hidden="true">
-                    ▶
-                  </span>
-                  <span>
-                    {activeSlot === 'live' ? 'WATCHING' : 'FOLLOW AND WATCH'}
-                  </span>
-                </button>
-              )}
+                  <rect width="28" height="20" rx="5.5" fill="#FF0033" />
+                  <path d="M11.4 6.2 18.4 10l-7 3.8V6.2Z" fill="#FFFFFF" />
+                </svg>
+                <span>FOLLOW AND WATCH</span>
+              </a>
 
               <button
                 type="button"
@@ -194,54 +180,47 @@ export function YoutubeVideosSection({
               <span>HONG KONG · YOUTUBE</span>
             </div>
 
-            {filmVideoUrl ? (
-              <a
-                className="yt-watch-film-btn"
-                href={filmVideoUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M8.2 5.4a.8.8 0 0 1 1.24-.67l10.2 6.6a.8.8 0 0 1 0 1.34l-10.2 6.6a.8.8 0 0 1-1.24-.67V5.4Z"
-                  />
-                </svg>
-                <span>WATCH FILM</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                className="yt-watch-film-btn"
-                aria-pressed={activeSlot === 'film'}
-                onClick={() =>
-                  setActiveSlot((prev) => (prev === 'film' ? null : 'film'))
-                }
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M8.2 5.4a.8.8 0 0 1 1.24-.67l10.2 6.6a.8.8 0 0 1 0 1.34l-10.2 6.6a.8.8 0 0 1-1.24-.67V5.4Z"
-                  />
-                </svg>
-                <span>{activeSlot === 'film' ? 'READY' : 'WATCH FILM'}</span>
-              </button>
-            )}
+            <a
+              className="yt-watch-film-btn"
+              href={resolvedFilmVideoUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M8.2 5.4a.8.8 0 0 1 1.24-.67l10.2 6.6a.8.8 0 0 1 0 1.34l-10.2 6.6a.8.8 0 0 1-1.24-.67V5.4Z"
+                />
+              </svg>
+              <span>WATCH FILM</span>
+            </a>
 
             <div className="yt-side-bottom">
-              <button
-                type="button"
-                className="yt-pause-btn"
-                onClick={handleNextFilm}
-              >
-                WATCH NEXT
-              </button>
+              {totalFilms > 1 ? (
+                <button
+                  type="button"
+                  className="yt-pause-btn"
+                  onClick={handleNextFilm}
+                >
+                  WATCH NEXT
+                </button>
+              ) : (
+                <a
+                  className="yt-pause-btn"
+                  href={resolvedLiveVideoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  MORE ON YOUTUBE
+                </a>
+              )}
 
               <div className="yt-nav-btns" role="group" aria-label="Film navigation">
                 <button
                   type="button"
                   className="yt-nav-btn"
                   onClick={handlePrevFilm}
+                  disabled={totalFilms <= 1}
                   aria-label="Previous film"
                   title="Previous"
                 >
@@ -251,6 +230,7 @@ export function YoutubeVideosSection({
                   type="button"
                   className="yt-nav-btn"
                   onClick={handleNextFilm}
+                  disabled={totalFilms <= 1}
                   aria-label="Next film"
                   title="Next"
                 >

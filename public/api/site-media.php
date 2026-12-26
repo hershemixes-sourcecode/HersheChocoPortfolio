@@ -169,7 +169,7 @@ function sanitize_site_media_config(array $raw): array {
         'booking' => [
             'heroVideoSrc' => is_safe_url($bkIn['heroVideoSrc'] ?? null)
                 ? trim((string)$bkIn['heroVideoSrc'])
-                : '/videos/contact-hero-hershe.mp4',
+                : '/videos/contact-hero-hershe.mp4?v=3',
             'heroPosterSrc' => is_safe_url($bkIn['heroPosterSrc'] ?? null)
                 ? trim((string)$bkIn['heroPosterSrc'])
                 : '',

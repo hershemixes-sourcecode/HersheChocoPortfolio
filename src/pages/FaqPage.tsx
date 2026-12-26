@@ -19,7 +19,7 @@ export function FaqPage() {
       </a>
       <SiteHeader activePath="/faq" />
 
-      <FaqSection />
+      <FaqSection headingAs="h1" />
       <FooterSection />
     </main>
   );
