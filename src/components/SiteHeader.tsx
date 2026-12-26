@@ -3,7 +3,7 @@ import { SITE_NAV_ITEMS, type SiteRoutePath } from '../data/navigation';
 import './SiteHeader.css';
 
 interface SiteHeaderProps {
-  activePath: SiteRoutePath;
+  activePath: SiteRoutePath | null;
 }
 
 export function SiteHeader({ activePath }: SiteHeaderProps) {

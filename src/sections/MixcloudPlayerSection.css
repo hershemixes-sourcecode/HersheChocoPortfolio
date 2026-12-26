@@ -380,9 +380,28 @@
   max-block-size: clamp(18rem, 50dvh, 30rem);
   overflow-y: auto;
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 253, 241, 0.28) transparent;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
+}
+
+.mx-list::-webkit-scrollbar {
+  inline-size: 6px;
+}
+
+.mx-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mx-list::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 253, 241, 0.28);
+  border-radius: 999px;
+}
+
+.mx-list::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 253, 241, 0.48);
 }
 
 .mx-list-item {

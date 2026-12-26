@@ -66,7 +66,11 @@ export function GallerySection({
             GALLERY
           </HeadingTag>
           <p className="gal-subtitle">
-            Moments From the Booth · Hong Kong ({resolvedItems.length} Photos)
+            Moments From the Booth · Hong Kong (
+            {activeCategory === 'ALL'
+              ? `${resolvedItems.length} Photos`
+              : `${visibleItems.length} of ${resolvedItems.length} Photos`}
+            )
           </p>
         </header>
 

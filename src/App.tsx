@@ -162,8 +162,8 @@ export function App() {
         return;
       }
 
-      const target = event.target as HTMLElement | null;
-      const anchor = target?.closest('a');
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest('a');
       if (!anchor) return;
 
       const rawHref = anchor.getAttribute('href');
@@ -197,8 +197,8 @@ export function App() {
     };
 
     const handlePrefetchPointer = (event: PointerEvent) => {
-      const target = event.target as HTMLElement | null;
-      const anchor = target?.closest('a[href^="/booking"]');
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest('a[href^="/booking"]');
       if (anchor) prefetchBookingVideo();
     };
 
@@ -216,7 +216,7 @@ export function App() {
 
   // Warm the Booking hero video during browser idle time so /booking opens instantaneously
   useEffect(() => {
-    if (isAdminRoute || isBookingRoute) return;
+    if (isAdminRoute || isBookingRoute || isNotFoundRoute) return;
     const win = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -227,7 +227,7 @@ export function App() {
     }
     const timer = window.setTimeout(prefetchBookingVideo, 1800);
     return () => window.clearTimeout(timer);
-  }, [isAdminRoute, isBookingRoute]);
+  }, [isAdminRoute, isBookingRoute, isNotFoundRoute]);
 
   useEffect(() => {
     if (isSubpage || isAdminRoute) return;
@@ -314,7 +314,7 @@ export function App() {
         <a className="skip-link" href="#not-found">
           Skip to content
         </a>
-        <SiteHeader activePath="/" />
+        <SiteHeader activePath={null} />
         <section
           id="not-found"
           className="sp-shop"

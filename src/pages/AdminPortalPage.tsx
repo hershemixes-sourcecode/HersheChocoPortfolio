@@ -470,6 +470,8 @@ export default function AdminPortalPage() {
             <label className="adm-field">
               <span>Username or Email</span>
               <input
+                id="admin-username"
+                name="username"
                 type="text"
                 autoComplete="username"
                 required
@@ -483,6 +485,8 @@ export default function AdminPortalPage() {
               <span>Password</span>
               <div className="adm-pass-wrap">
                 <input
+                  id="admin-password"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   required
